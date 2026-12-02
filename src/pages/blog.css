@@ -50,7 +50,7 @@
 .blog-page .hero { position: relative; min-height: 590px; padding: 62px 0 72px; }
 .blog-page .hero-copy { width: min(790px, 72%); position: relative; z-index: 2; }
 .blog-page .botanical { position: absolute; pointer-events: none; }
-.blog-page .botanical-hero { width: 500px; right: -150px; top: 20px; }
+.blog-page .botanical-hero { width: 440px; right: calc((100vw - min(1160px, 90vw)) / -2); top: 40px; }
 .blog-page .eyebrow { color: var(--acid); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 14px; }
 .blog-page h1, .blog-page h2, .blog-page h3 { margin-top: 0; font-weight: 400; }
 .blog-page h1, .blog-page h2 { font-family: var(--display); font-weight: 800; }
@@ -234,7 +234,7 @@
   .blog-page .site-header nav a:not(:last-child) { display: none; }
   .blog-page .hero { min-height: auto; padding: 52px 0 56px; }
   .blog-page .hero-copy { width: 100%; }
-  .blog-page .botanical-hero { opacity: .17; width: 360px; right: -180px; top: 10px; }
+  .blog-page .botanical-hero { opacity: .35; width: 260px; right: -5vw; top: 0; }
   .blog-page h1 { font-size: clamp(32px, 9vw, 52px); }
   .blog-page .dek { font-size: 20px; }
   .blog-page .standfirst { font-size: 18px; }

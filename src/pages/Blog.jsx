@@ -4,6 +4,8 @@ import Nex3Logo from "@/components/site/Nex3Logo";
 import ModelChooser from "@/components/blog/ModelChooser";
 import SmartFast from "@/components/blog/SmartFast";
 import Nex3Cta from "@/components/blog/Nex3Cta";
+import TriangleFigure from "@/components/blog/TriangleFigure";
+import CostChart from "@/components/blog/CostChart";
 import "@/pages/blog.css";
 
 const TITLE = "The AI Performance Triangle: Smart, Fast, and Affordable | NEX3 Blog";
@@ -59,17 +61,8 @@ function useReadingProgress() {
   return pct;
 }
 
-const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Caslon+Display&display=swap";
-
 function usePageMeta() {
   useEffect(() => {
-    if (!document.querySelector(`link[href="${FONTS_HREF}"]`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = FONTS_HREF;
-      document.head.appendChild(link);
-    }
     const prevTitle = document.title;
     let meta = document.querySelector('meta[name="description"]');
     const created = !meta;
@@ -130,7 +123,6 @@ export default function Blog() {
 
       <main id="top">
         <section className="hero">
-          <img className="botanical botanical-hero" alt="" src="/images/blog/botanical-branch.png" onError={(e) => { e.currentTarget.style.display = "none"; }} />
           <div className="hero-copy">
             <h1>The AI Performance Triangle: Smart, Fast, and Affordable</h1>
             <p className="dek">How to choose an AI model without getting lost in technical details</p>
@@ -155,11 +147,7 @@ export default function Blog() {
             </ul>
             <p>You do not need to maximize all three. You need the right mix for the work in front of you.</p>
           </div>
-          <BlogImage
-            src="/images/blog/performance-triangle.png"
-            alt="The AI Performance Triangle connects smart, fast, and affordable."
-            caption="A decision guide, not another technical score."
-          />
+          <TriangleFigure />
         </section>
 
         <section id="smart" className="article-section">
@@ -213,11 +201,7 @@ export default function Blog() {
           <p className="eyebrow">3 · Affordable</p>
           <h2>What does a finished task cost?</h2>
           <div className="two-column visual-first">
-            <BlogImage
-              className="wide-visual"
-              src="/images/blog/task-cost.png"
-              alt="Benchmark cost per task for four illustrative models."
-            />
+            <CostChart />
             <div className="reading-copy">
               <p>AI companies often advertise prices per million tokens. For most people, that is hard to connect to real work.</p>
               <p>

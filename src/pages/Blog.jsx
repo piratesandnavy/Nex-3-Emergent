@@ -111,6 +111,7 @@ export default function Blog() {
 
       <main id="top">
         <section className="hero">
+          <img className="botanical botanical-hero" alt="" aria-hidden="true" src="/images/blog/botanical-branch.webp" />
           <div className="hero-copy">
             <h1>The AI Performance Triangle: Smart, Fast, and Affordable</h1>
             <p className="dek">How to choose an AI model without getting lost in technical details</p>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import useLenis from "@/hooks/useLenis";
 import Nav from "@/components/site/Nav";
@@ -117,39 +118,37 @@ function PixelGameArt() {
   );
 }
 
-function StairsArt() {
-  const steps = [];
-  for (let i = 0; i < 6; i += 1) {
-    const x = 150 + i * 42;
-    const y = 150 - (i + 1) * 22;
-    steps.push({ x, y });
-  }
-  const outline = [
-    "150,150",
-    ...steps.flatMap(({ x, y }) => [`${x},${y}`, `${x + 42},${y}`]),
-    "420,20",
-    "420,150",
-  ].join(" ");
-
+function TriangleArt() {
+  const A = [200, 24];
+  const B = [138, 128];
+  const C = [262, 128];
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const centroid = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+  const dots = [];
+  for (let x = 12; x < 400; x += 18) for (let y = 12; y < 150; y += 18) dots.push([x, y]);
   return (
     <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4a4a48" />
-          <stop offset="1" stopColor="#2c2c2b" />
-        </linearGradient>
-        <linearGradient id="stair" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#b8b8b2" />
-          <stop offset="1" stopColor="#e4e3dd" />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="150" fill="url(#wall)" />
-      <polygon points="40,0 210,0 400,110 400,150 330,150" fill="#8f8f8a" opacity="0.35" />
-      <polygon points={outline} fill="url(#stair)" />
-      {steps.map(({ x, y }, i) => (
-        <rect key={i} x={x} y={y} width="42" height="3" fill="#f4f3ee" opacity="0.8" />
+      <rect width="400" height="150" fill="#0d0d0e" />
+      {dots.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="0.8" fill="var(--paper)" opacity="0.18" />
       ))}
-      <polygon points="150,150 150,128 120,150" fill="#000" opacity="0.25" />
+      {[A, B, C].map((v, i) => {
+        const m = mid([A, B, C][(i + 1) % 3], [A, B, C][(i + 2) % 3]);
+        return (
+          <line key={i} x1={v[0]} y1={v[1]} x2={m[0]} y2={m[1]} stroke="var(--paper)" strokeOpacity="0.35" strokeDasharray="2 4" />
+        );
+      })}
+      <polygon points={[A, B, C].map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--paper)" strokeWidth="1.5" />
+      {[A, B, C].map(([x, y], i) => (
+        <rect key={i} x={x - 4} y={y - 4} width="8" height="8" fill="#0d0d0e" stroke="var(--paper)" strokeWidth="1.5" />
+      ))}
+      <circle cx={centroid[0]} cy={centroid[1]} r="9" fill="none" stroke="var(--acid)" strokeOpacity="0.5" />
+      <circle cx={centroid[0]} cy={centroid[1]} r="4" fill="var(--acid)" />
+      <g fontFamily="'Azeret Mono', monospace" fontSize="9" letterSpacing="2" fill="var(--paper)">
+        <text x={A[0] + 12} y={A[1] + 3}>SMART</text>
+        <text x={B[0] - 12} y={B[1] + 3} textAnchor="end">FAST</text>
+        <text x={C[0] + 12} y={C[1] + 3}>AFFORDABLE</text>
+      </g>
     </svg>
   );
 }
@@ -237,12 +236,13 @@ const ARCHIVE = [
     Art: PixelGameArt,
   },
   {
-    id: "three-decisions",
+    id: "ai-performance-triangle",
     type: "Field Note",
-    year: "2024",
-    title: "Three Decisions",
-    body: "Three recurring decisions that make creative work faster and sharper.",
-    Art: StairsArt,
+    year: "2026",
+    title: "The AI Performance Triangle",
+    body: "How to choose an AI model by balancing smart, fast, and affordable — without the technical jargon.",
+    Art: TriangleArt,
+    href: "/blog",
   },
   {
     id: "operator-os",
@@ -287,8 +287,16 @@ const PILLARS = [
 function ArchiveCard({ item, i }) {
   const { Art, size, href } = item;
   const large = size === "lg";
-  const Wrapper = href ? "a" : "div";
-  const wrapperProps = href ? { href, target: href.startsWith("http") ? "_blank" : undefined, rel: "noopener noreferrer" } : {};
+  const internal = href && href.startsWith("/");
+  let Wrapper = "div";
+  let wrapperProps = {};
+  if (internal) {
+    Wrapper = Link;
+    wrapperProps = { to: href, "aria-label": `${item.title} — read` };
+  } else if (href) {
+    Wrapper = "a";
+    wrapperProps = { href, target: "_blank", rel: "noopener noreferrer" };
+  }
 
   return (
     <motion.article
@@ -305,14 +313,14 @@ function ArchiveCard({ item, i }) {
             <Art />
           </div>
         </div>
-        <div className="flex flex-1 items-end justify-between gap-6 px-5 pb-7 pt-5">
+        <div className="flex flex-1 justify-between gap-6 px-5 pb-7 pt-5">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
               {item.type} · {item.year}
             </p>
             <h3
               className={`font-display mt-2 font-bold tracking-[-0.01em] text-[var(--paper)] ${
-                large ? "text-3xl sm:text-[2.6rem]" : "text-2xl sm:text-[2rem]"
+                large ? "text-3xl sm:text-[2.6rem]" : "text-2xl sm:text-[1.75rem]"
               } leading-[1.05]`}
             >
               {item.title}
@@ -323,7 +331,7 @@ function ArchiveCard({ item, i }) {
           </div>
           <ArrowRight
             aria-hidden="true"
-            className={`h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${
+            className={`h-6 w-6 shrink-0 self-end transition-transform duration-300 group-hover:translate-x-1 ${
               i === 1 ? "text-[var(--paper)]" : "text-[var(--acid)]"
             }`}
             strokeWidth={1.5}

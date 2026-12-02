@@ -21,7 +21,7 @@ export default function TriangleFigure() {
       <svg
         viewBox="0 0 520 460"
         role="img"
-        aria-label="The AI Performance Triangle connects smart, fast, and affordable, with the right mix in the middle."
+        aria-label="The AI Performance Triangle connects smart, fast, and affordable, with the best model for your job in the middle."
       >
         <rect width="520" height="460" fill="#0b0b0c" />
         {dots.map(([x, y]) => (
@@ -50,8 +50,11 @@ export default function TriangleFigure() {
 
         <circle cx={CENTER[0]} cy={CENTER[1]} r="20" fill="none" stroke="#cdff4e" strokeOpacity="0.35" />
         <circle cx={CENTER[0]} cy={CENTER[1]} r="7" fill="#cdff4e" />
-        <text x={CENTER[0]} y={CENTER[1] + 42} textAnchor="middle" className="tf-center">
-          THE RIGHT MIX
+        <text x={CENTER[0]} y={CENTER[1] + 44} textAnchor="middle" className="tf-center">
+          THE BEST MODEL
+        </text>
+        <text x={CENTER[0]} y={CENTER[1] + 62} textAnchor="middle" className="tf-center">
+          FOR YOUR JOB
         </text>
       </svg>
       <figcaption>A decision guide, not another technical score.</figcaption>

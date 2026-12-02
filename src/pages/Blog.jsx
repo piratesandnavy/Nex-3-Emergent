@@ -6,6 +6,7 @@ import SmartFast from "@/components/blog/SmartFast";
 import Nex3Cta from "@/components/blog/Nex3Cta";
 import TriangleFigure from "@/components/blog/TriangleFigure";
 import CostChart from "@/components/blog/CostChart";
+import MatchJob from "@/components/blog/MatchJob";
 import "@/pages/blog.css";
 
 const TITLE = "The AI Performance Triangle: Smart, Fast, and Affordable | NEX3 Blog";
@@ -29,19 +30,6 @@ const SOURCES = [
   { label: "Benchmarking methodology", href: "https://artificialanalysis.ai/methodology/intelligence-benchmarking" },
   { label: "Capability indexes", href: "https://artificialanalysis.ai/indexes" },
 ];
-
-// Article images live in /public/images/blog/. If one is missing, its figure is hidden
-// instead of showing a broken image.
-function BlogImage({ src, alt, className = "", caption }) {
-  const [missing, setMissing] = useState(false);
-  if (missing) return null;
-  return (
-    <figure className={className}>
-      <img src={src} alt={alt} loading="lazy" onError={() => setMissing(true)} />
-      {caption ? <figcaption>{caption}</figcaption> : null}
-    </figure>
-  );
-}
 
 function useReadingProgress() {
   const [pct, setPct] = useState(0);
@@ -215,11 +203,7 @@ export default function Blog() {
         <section className="article-section job-section">
           <p className="eyebrow">Start with the job</p>
           <h2>There is no single “best” model</h2>
-          <BlogImage
-            className="wide-visual"
-            src="/images/blog/match-job.png"
-            alt="A plain-language guide matching AI tests to money and business, people and rules, and building things."
-          />
+          <MatchJob />
           <ModelChooser />
         </section>
 

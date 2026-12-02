@@ -59,17 +59,8 @@ function useReadingProgress() {
   return pct;
 }
 
-const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Caslon+Display&display=swap";
-
 function usePageMeta() {
   useEffect(() => {
-    if (!document.querySelector(`link[href="${FONTS_HREF}"]`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = FONTS_HREF;
-      document.head.appendChild(link);
-    }
     const prevTitle = document.title;
     let meta = document.querySelector('meta[name="description"]');
     const created = !meta;

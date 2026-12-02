@@ -7,6 +7,7 @@ import Testimonials from "@/pages/Testimonials";
 import SpringboardAlumni from "@/pages/SpringboardAlumni";
 import Audit from "@/pages/Audit";
 import Blog from "@/pages/Blog";
+import Studio from "@/pages/Studio";
 import Chatbot from "@/components/site/Chatbot";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/studio" element={<Studio />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/blog" element={<Blog />} />

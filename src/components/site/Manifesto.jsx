@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 
-// TODO: replace "#" with the live Nex3 Studios URL
-const NEX3_STUDIOS_URL = "#";
+const SITE_BASE = window.location.hostname.endsWith("github.io")
+  ? "/Nex-3-Emergent"
+  : "";
+const NEX3_STUDIOS_URL = `${SITE_BASE}/studio`;
 // TODO: replace "#" with the URL for the "human talent and AI" link
 const HUMAN_AI_URL = "#";
 

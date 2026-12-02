@@ -266,7 +266,7 @@ const PILLARS = [
   {
     n: "01",
     t: "Digital Games",
-    d: "Short, playable browser games that turn ideas about focus, attention, and AI into something you can feel in a few minutes.",
+    d: "We build games for various platforms (from desktop games to short, playable browser games). Our current available games are: TileMile, GameZoo, and FictionStreams",
   },
   {
     n: "02",

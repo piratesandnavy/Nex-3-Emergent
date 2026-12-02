@@ -363,7 +363,7 @@ export default function Studio() {
           transition={{ duration: 0.7 }}
           className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]"
         >
-          Nex3 Studio · Case Artifacts / Experiments / Field Notes
+          Nex3 Studio · Digital Games / AI Artifacts / Experiments
         </motion.p>
         <motion.h1
           data-testid="studio-headline"

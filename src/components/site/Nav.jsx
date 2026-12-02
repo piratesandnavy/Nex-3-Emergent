@@ -16,6 +16,13 @@ export default function Nav() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const isTeamPage = location.pathname === "/team";
+  const isStudioPage = location.pathname === "/studio";
+  const linkClass = (active) =>
+    `font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 hover:text-[var(--paper)] ${
+      active
+        ? "border-b border-[var(--paper)] pb-1 text-[var(--paper)]"
+        : "text-[var(--muted)]"
+    }`;
   const ctaLabel = isTeamPage ? "Join Our Team" : "Book a Call";
 
   const goAnchor = (hash) => {
@@ -29,6 +36,12 @@ export default function Nav() {
 
   const goTeam = () => {
     if (location.pathname !== "/team") navigate("/team");
+    else if (window.__lenis) window.__lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const goStudio = () => {
+    if (location.pathname !== "/studio") navigate("/studio");
     else if (window.__lenis) window.__lenis.scrollTo(0);
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -76,16 +89,18 @@ export default function Nav() {
           <button
             data-testid="nav-link-team"
             onClick={goTeam}
-            className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)] transition-colors duration-300 hover:text-[var(--paper)]"
+            className={linkClass(isTeamPage)}
           >
             Team
           </button>
-          <span
+          <button
             data-testid="nav-link-studio"
-            className="cursor-default font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]"
+            onClick={goStudio}
+            aria-current={isStudioPage ? "page" : undefined}
+            className={linkClass(isStudioPage)}
           >
             Studio
-          </span>
+          </button>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -138,9 +153,12 @@ export default function Nav() {
               >
                 Team
               </button>
-              <span className="border-b hairline py-4 text-left font-mono text-xs uppercase tracking-[0.22em] text-[var(--paper)]">
+              <button
+                onClick={() => mobileAction(goStudio)}
+                className="border-b hairline py-4 text-left font-mono text-xs uppercase tracking-[0.22em] text-[var(--paper)]"
+              >
                 Studio
-              </span>
+              </button>
               <button
                 onClick={() => mobileAction(goContact)}
                 className="mt-5 rounded-full bg-[var(--acid)] px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink)]"

@@ -265,18 +265,18 @@ const ARCHIVE = [
 const PILLARS = [
   {
     n: "01",
-    t: "Case Artifacts",
-    d: "Working pieces pulled from real engagements — the prototypes, agents, and tools we built to get a client to a decision.",
+    t: "Digital Games",
+    d: "Short, playable browser games that turn ideas about focus, attention, and AI into something you can feel in a few minutes.",
   },
   {
     n: "02",
-    t: "Experiments",
-    d: "Small, fast builds that test an idea before anyone writes a deck about it. Some become products. Most teach us something.",
+    t: "AI Artifacts",
+    d: "Working pieces pulled from real engagements — the prototypes, agents, and tools we built to get a client to a decision.",
   },
   {
     n: "03",
-    t: "Field Notes",
-    d: "Short essays on what we keep seeing across founders and operators adopting AI — written plainly, without the hype.",
+    t: "Experiments",
+    d: "Small, fast builds that test an idea before anyone writes a deck about it. Some become products. Most teach us something.",
   },
 ];
 

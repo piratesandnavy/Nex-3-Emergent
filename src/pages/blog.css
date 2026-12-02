@@ -71,7 +71,7 @@
 .blog-page mark { display: inline-block; min-width: 9.5em; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-align: center; margin-right: 10px; }
 .blog-page mark.smart { background: var(--acid); border-color: var(--acid); color: var(--bg); }
 .blog-page mark.fast { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.blog-page mark.affordable { border-color: var(--muted); }
+.blog-page mark.affordable { background: transparent; border-color: var(--muted); color: var(--ink); }
 .blog-page .article-section { padding: 82px 0; border-top: 1px solid var(--line); }
 .blog-page .two-column { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; align-items: start; }
 .blog-page .reading-copy { max-width: 650px; }

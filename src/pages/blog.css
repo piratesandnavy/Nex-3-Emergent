@@ -193,8 +193,8 @@
   .blog-page .hero { min-height: auto; padding: 52px 0 56px; }
   .blog-page .hero-copy { width: 100%; }
   .blog-page .botanical-hero { opacity: .17; width: 360px; right: -180px; top: 10px; }
-  .blog-page h1 { font-size: clamp(48px, 15vw, 68px); }
-  .blog-page .dek { font-size: 25px; }
+  .blog-page h1 { font-size: clamp(32px, 9vw, 52px); }
+  .blog-page .dek { font-size: 20px; }
   .blog-page .standfirst { font-size: 18px; }
   .blog-page .section-grid, .blog-page .two-column, .blog-page .visual-first { grid-template-columns: 1fr; gap: 32px; }
   .blog-page .section-grid, .blog-page .article-section { padding: 58px 0; }

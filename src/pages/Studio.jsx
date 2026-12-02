@@ -220,10 +220,10 @@ function RibbonArt() {
 const ARCHIVE = [
   {
     id: "future-interface-index",
-    type: "Interactive Website",
-    year: "2024",
-    title: "Future Interface Index",
-    body: "A living index of interface patterns, interactions, and behaviors shaping what’s next.",
+    type: "Interactive Fiction/Drama",
+    year: "2026",
+    title: "Fiction Streams Crowd Drama Website",
+    body: "A living platform of crowd-created content shaping what’s next in the fiction/drama space.",
     Art: TerrainArt,
     size: "lg",
   },
@@ -231,8 +231,8 @@ const ARCHIVE = [
     id: "signal-noise",
     type: "Browser Game",
     year: "2024",
-    title: "Signal / Noise",
-    body: "A short game about focus, distractions, and information overload.",
+    title: "GameZoo",
+    body: "An arcade with short games to challenge friends and take care of your pet. Your pet can become a dragon if you play well.",
     Art: PixelGameArt,
   },
   {

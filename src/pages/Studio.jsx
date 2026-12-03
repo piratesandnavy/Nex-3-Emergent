@@ -235,6 +235,7 @@ const ARCHIVE = [
     title: "GameZoo",
     body: "An arcade with short games to challenge friends and take care of your pet. Your pet can become a dragon if you play well.",
     Art: PixelGameArt,
+    href: "https://www.gamezoo.app",
   },
   {
     id: "ai-performance-triangle",

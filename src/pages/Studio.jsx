@@ -226,6 +226,7 @@ const ARCHIVE = [
     body: "A living platform of crowd-created content shaping what’s next in the fiction/drama space.",
     Art: TerrainArt,
     size: "lg",
+    href: "https://www.fictionstreams.com/",
   },
   {
     id: "signal-noise",
@@ -234,6 +235,7 @@ const ARCHIVE = [
     title: "GameZoo",
     body: "An arcade with short games to challenge friends and take care of your pet. Your pet can become a dragon if you play well.",
     Art: PixelGameArt,
+    href: "https://www.gamezoo.app",
   },
   {
     id: "ai-performance-triangle",
@@ -295,7 +297,12 @@ function ArchiveCard({ item, i }) {
     wrapperProps = { to: href, "aria-label": `${item.title} — read` };
   } else if (href) {
     Wrapper = "a";
-    wrapperProps = { href, target: "_blank", rel: "noopener noreferrer" };
+    wrapperProps = {
+      href,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "aria-label": `${item.title} — visit site (opens in a new tab)`,
+    };
   }
 
   return (

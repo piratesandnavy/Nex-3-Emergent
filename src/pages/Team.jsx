@@ -24,11 +24,11 @@ const CONSULTANTS = [
     linkedin: "https://www.linkedin.com/in/feyzbakhsh/",
   },
   {
-    name: "Mansour Farhan",
-    role: "AI & ML Consultant",
-    bio: "Machine learning engineer and AI strategist with deep expertise in shipping AI solutions for business. Focuses on practical AI adoption and ROI optimization.",
-    image: "/images/team/mansour-farhan.jpg",
-    linkedin: "https://linkedin.com/in/mansour-farhan",
+    name: "Alan Saberi",
+    role: "Data & AI Solutions Architect",
+    bio: "PhD data and AI solutions architect with 15+ years modernizing legacy data estates into scalable, cost-efficient cloud platforms. Certified in Databricks, Snowflake, Azure, and AWS.",
+    image: "/images/team/alan-saberi.jpg",
+    linkedin: "https://www.linkedin.com/in/asab1363/",
   },
   {
     name: "Simon Pipel",

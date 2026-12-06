@@ -1,15 +1,19 @@
+// Sequence reads as one story: plan without decks, spark ideas, use AI,
+// build (studio, agents, games), cut the hype, then hire and grow the team.
 const WORDS = [
   "PLAN",
+  "NO 6-MONTH DECKS",
   "NEX3iDEAS",
+  "NEX3Ai",
   "BUILD",
   "NEX3Studio",
-  "HIRE",
-  "NO JARGON",
-  "NEX3Ai",
-  "NO HYPE",
-  "NEX3Games",
-  "NO 6-MONTH DECKS",
   "NEX3Agents",
+  "NEX3Games",
+  "NO HYPE",
+  "NEX3Workshops",
+  "HIRE",
+  "NEX3MBA+",
+  "NO JARGON",
   "AI",
 ];
 

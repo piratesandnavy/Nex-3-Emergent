@@ -17,18 +17,18 @@ const CONSULTANTS = [
     linkedin: "https://www.linkedin.com/in/purmehdi/",
   },
   {
-    name: "Mo Feyzbakhsh",
-    role: "Digital Marketing Consultant",
-    bio: "Owns the digital front of your company — web design, paid social campaigns, community building, content strategy, and growth hacking for digital-first businesses.",
-    image: "/images/team/mo-feyzbakhsh.jpg",
-    linkedin: "https://www.linkedin.com/in/feyzbakhsh/",
-  },
-  {
     name: "Alan Saberi",
     role: "Data & AI Solutions Architect",
     bio: "Data and AI solutions architect with 15+ years modernizing legacy data estates into scalable, cost-efficient cloud platforms. Certified in Databricks, Snowflake, Azure, and AWS.",
     image: "/images/team/alan-saberi.jpg",
     linkedin: "https://www.linkedin.com/in/asab1363/",
+  },
+  {
+    name: "Mo Feyzbakhsh",
+    role: "Digital Marketing Consultant",
+    bio: "Owns the digital front of your company — web design, paid social campaigns, community building, content strategy, and growth hacking for digital-first businesses.",
+    image: "/images/team/mo-feyzbakhsh.jpg",
+    linkedin: "https://www.linkedin.com/in/feyzbakhsh/",
   },
   {
     name: "Simon Pipel",

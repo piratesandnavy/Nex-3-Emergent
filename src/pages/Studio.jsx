@@ -282,6 +282,17 @@ const PILLARS = [
   },
 ];
 
+// SAMPLE PLACEHOLDERS: replace with real client names and logos (or approved
+// wordmarks) before publishing.
+const CLIENTS = [
+  { name: "Brand Name 01" },
+  { name: "Brand Name 02" },
+  { name: "Brand Name 03" },
+  { name: "Brand Name 04" },
+  { name: "Brand Name 05" },
+  { name: "Brand Name 06" },
+];
+
 /* ------------------------------------------------------------------ */
 /* Components                                                          */
 /* ------------------------------------------------------------------ */
@@ -379,7 +390,7 @@ export default function Studio() {
           transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="font-display mt-6 max-w-5xl text-4xl font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
         >
-          Things we made to make the next thing clearer.
+          From Concept to Launch.
         </motion.h1>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -417,6 +428,38 @@ export default function Studio() {
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-[7fr_9fr_8fr]">
             {rest.map((item, idx) => (
               <ArchiveCard key={item.id} item={item} i={idx + 2} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brands we delivered for */}
+      <section data-testid="studio-brands" className="mx-auto max-w-[1400px] px-5 pb-24 sm:px-10">
+        <div className="border-t hairline pt-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[var(--acid)]">
+                Private Projects
+              </span>
+              <h2 className="font-display mt-5 text-3xl leading-[1.05] tracking-tight sm:text-5xl">
+                Brands we&apos;ve built for.
+              </h2>
+            </div>
+            <p className="text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:col-span-6 lg:col-start-7">
+              Client work we&apos;ve delivered privately: prototypes, agents, and tools
+              shipped to teams who needed a decision, not a deck.
+            </p>
+          </div>
+          <div className="mt-14 grid grid-cols-2 gap-px border hairline bg-[var(--line)] md:grid-cols-3 lg:grid-cols-6">
+            {CLIENTS.map((c) => (
+              <div
+                key={c.name}
+                className="group flex h-28 items-center justify-center bg-[var(--ink-2)] px-4 transition-colors duration-300 hover:bg-[var(--ink)]"
+              >
+                <span className="font-display text-center text-lg tracking-tight text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--paper)] sm:text-xl">
+                  {c.name}
+                </span>
+              </div>
             ))}
           </div>
         </div>

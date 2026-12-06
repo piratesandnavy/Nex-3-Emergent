@@ -26,7 +26,7 @@ const CONSULTANTS = [
   {
     name: "Alan Saberi",
     role: "Data & AI Solutions Architect",
-    bio: "PhD data and AI solutions architect with 15+ years modernizing legacy data estates into scalable, cost-efficient cloud platforms. Certified in Databricks, Snowflake, Azure, and AWS.",
+    bio: "Data and AI solutions architect with 15+ years modernizing legacy data estates into scalable, cost-efficient cloud platforms. Certified in Databricks, Snowflake, Azure, and AWS.",
     image: "/images/team/alan-saberi.jpg",
     linkedin: "https://www.linkedin.com/in/asab1363/",
   },

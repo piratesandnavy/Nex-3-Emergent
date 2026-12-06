@@ -70,6 +70,14 @@ const INTERNS = [
   },
 ];
 
+// Springboard alumni shown as stacked circular avatars next to the alumni button.
+// objectPosition keeps the face and upper body inside the circle.
+const SPRINGBOARD_ALUMNI = [
+  { name: "Afrah Ameen", image: "/images/team/afrah-ameen.jpg", pos: "50% 30%" },
+  { name: "Sepideh Sadeghi", image: "https://nex3.lovable.app/lovable-uploads/7d8fda24-87c2-483d-bf51-72372b920926.png", pos: "50% 25%" },
+  { name: "Hamed Aghaei", image: "/images/team/hamed-aghaei.jpeg", pos: "50% 25%" },
+];
+
 const PROGRAM = [
   { n: "01", t: "Canadian Work Experience", d: "Hands-on experience in the Canadian tech industry." },
   { n: "02", t: "Skill Development", d: "Learn cutting-edge AI through real projects." },
@@ -207,8 +215,21 @@ function CTAButton({ cta }) { return ( <button type="button" onClick={cta.onClic
                 For students who want to gain real experience, learn new skills,
                 and land their dream jobs.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <CTAButton cta={{ label: "Springboard Alumni", onClick: scrollToSpringboard }} />
+                <div className="flex items-center">
+                  {SPRINGBOARD_ALUMNI.map((a, idx) => (
+                    <img
+                      key={a.name}
+                      src={a.image.startsWith("http") ? a.image : `${SITE_BASE}${a.image}`}
+                      alt={a.name}
+                      title={a.name}
+                      loading="lazy"
+                      className={`h-16 w-16 rounded-full border-2 border-[var(--ink)] object-cover ${idx > 0 ? "-ml-4" : ""}`}
+                      style={{ objectPosition: a.pos }}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 

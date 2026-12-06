@@ -1,16 +1,18 @@
+// Sequence reads as one story: plan without decks, spark ideas, use AI,
+// build (studio, agents), cut the hype, then hire, and end on the call to action.
 const WORDS = [
   "PLAN",
+  "NO 6-MONTH DECKS",
   "NEX3iDEAS",
+  "NEX3Ai",
   "BUILD",
   "NEX3Studio",
+  "NEX3Agents",
+  "NO HYPE",
+  "NEX3Workshops",
   "HIRE",
   "NO JARGON",
-  "NEX3Ai",
-  "NO HYPE",
-  "NEX3Games",
-  "NO 6-MONTH DECKS",
-  "NEX3Agents",
-  "AI",
+  "BOOK A CALL",
 ];
 
 // Words starting with "NEX3" render the brand in bold and the rest in light weight.

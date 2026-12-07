@@ -138,37 +138,37 @@ export function SrEdCalculator() {
   );
 }
 
-// Three repeatable steps as a simple SVG flow.
+// Three repeatable steps as a cycle: each step feeds the next, and review loops back to the start.
 export function ThreeSteps() {
-  const steps = [
-    { n: "01", t: "Pick one repeating task", d: "Make it specific and measurable." },
-    { n: "02", t: "Set a checkpoint and a measure", d: "Who reviews, and what success looks like." },
-    { n: "03", t: "Review monthly, then expand", d: "Keep what works. Add the next task." },
-  ];
   return (
     <figure className="sc-tool sc-steps" data-testid="sc-steps">
-      <svg viewBox="0 0 900 220" role="img" aria-label="Three steps: pick a task, set a checkpoint, review monthly">
-        {steps.map((s, i) => {
-          const x = 20 + i * 300;
-          return (
-            <g key={s.n}>
-              <rect x={x} y="30" width="260" height="160" fill="none" stroke="var(--paper)" strokeOpacity="0.25" />
-              <rect x={x} y="30" width="260" height="2" fill="var(--acid)" />
-              <text x={x + 20} y="78" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="14" letterSpacing="3">
-                {s.n}
-              </text>
-              <text x={x + 20} y="118" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">
-                {s.t}
-              </text>
-              <text x={x + 20} y="150" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">
-                {s.d}
-              </text>
-              {i < steps.length - 1 && (
-                <path d={`M${x + 268} 110 h24`} stroke="var(--acid)" strokeWidth="2" fill="none" />
-              )}
-            </g>
-          );
-        })}
+      <svg viewBox="0 0 960 480" role="img" aria-label="Three repeatable steps in a cycle: pick a task, set a checkpoint, review monthly, then repeat">
+        <circle cx="480" cy="290" r="165" fill="none" stroke="var(--paper)" strokeOpacity="0.2" strokeWidth="2" />
+        <path d="M626.9 214.4 L625.1 199.3 L614.7 205.3 Z" fill="var(--acid)" />
+        <path d="M472 455 L486 461 L486 449 Z" fill="var(--acid)" />
+        <path d="M341.1 200.6 L328.9 209.7 L339.3 215.7 Z" fill="var(--acid)" />
+
+        <circle cx="480" cy="125" r="34" fill="#16161a" stroke="var(--acid)" strokeWidth="2" />
+        <text x="480" y="130" textAnchor="middle" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="14" letterSpacing="3">01</text>
+        <text x="480" y="30" textAnchor="middle" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">Pick one repeating task</text>
+        <text x="480" y="54" textAnchor="middle" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">Make it specific and measurable.</text>
+
+        <circle cx="622.9" cy="372.5" r="34" fill="#16161a" stroke="var(--acid)" strokeWidth="2" />
+        <text x="622.9" y="377.5" textAnchor="middle" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="14" letterSpacing="3">02</text>
+        <text x="660" y="360" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">Set a checkpoint</text>
+        <text x="660" y="384" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">and a measure</text>
+        <text x="660" y="410" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">Who reviews, and what success</text>
+        <text x="660" y="428" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">looks like.</text>
+
+        <circle cx="337.1" cy="372.5" r="34" fill="#16161a" stroke="var(--acid)" strokeWidth="2" />
+        <text x="337.1" y="377.5" textAnchor="middle" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="14" letterSpacing="3">03</text>
+        <text x="285" y="360" textAnchor="end" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">Review monthly,</text>
+        <text x="285" y="384" textAnchor="end" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">then expand</text>
+        <text x="285" y="410" textAnchor="end" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">Keep what works.</text>
+        <text x="285" y="428" textAnchor="end" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">Add the next task.</text>
+
+        <text x="480" y="284" textAnchor="middle" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="12" letterSpacing="3">REPEAT</text>
+        <text x="480" y="306" textAnchor="middle" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">the cycle</text>
       </svg>
     </figure>
   );

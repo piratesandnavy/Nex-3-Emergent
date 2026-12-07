@@ -137,39 +137,3 @@ export function SrEdCalculator() {
     </figure>
   );
 }
-
-// Three repeatable steps as a simple SVG flow.
-export function ThreeSteps() {
-  const steps = [
-    { n: "01", t: "Pick one repeating task", d: "Make it specific and measurable." },
-    { n: "02", t: "Set a checkpoint and a measure", d: "Who reviews, and what success looks like." },
-    { n: "03", t: "Review monthly, then expand", d: "Keep what works. Add the next task." },
-  ];
-  return (
-    <figure className="sc-tool sc-steps" data-testid="sc-steps">
-      <svg viewBox="0 0 900 220" role="img" aria-label="Three steps: pick a task, set a checkpoint, review monthly">
-        {steps.map((s, i) => {
-          const x = 20 + i * 300;
-          return (
-            <g key={s.n}>
-              <rect x={x} y="30" width="260" height="160" fill="none" stroke="var(--paper)" strokeOpacity="0.25" />
-              <rect x={x} y="30" width="260" height="2" fill="var(--acid)" />
-              <text x={x + 20} y="78" fill="var(--acid)" fontFamily="'Azeret Mono', monospace" fontSize="14" letterSpacing="3">
-                {s.n}
-              </text>
-              <text x={x + 20} y="118" fill="var(--paper)" fontFamily="Archivo, Arial, sans-serif" fontWeight="700" fontSize="20">
-                {s.t}
-              </text>
-              <text x={x + 20} y="150" fill="var(--muted)" fontFamily="Manrope, Arial, sans-serif" fontSize="14">
-                {s.d}
-              </text>
-              {i < steps.length - 1 && (
-                <path d={`M${x + 268} 110 h24`} stroke="var(--acid)" strokeWidth="2" fill="none" />
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    </figure>
-  );
-}

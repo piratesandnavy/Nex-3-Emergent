@@ -184,9 +184,9 @@ export default function SyntheticColleagues() {
                 list of tasks that never gets shorter.
               </p>
               <p>
-                The question is not whether AI matters. It is whether it can help you now. NEX3 steps in immediately: we start
-                with one task from your week, put an AI step to work on it right away, and measure the result with you. There is
-                no six-month roadmap in between.
+                The question is not whether AI matters. It is whether it can help you now. Waiting for a perfect plan is a
+                decision too, and its cost grows every month as the backlog grows. The shift underway is from long planning
+                cycles to short, measurable experiments, where a small change can prove its worth in weeks rather than years.
               </p>
             </div>
             <StatBars

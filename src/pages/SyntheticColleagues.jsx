@@ -240,33 +240,19 @@ export default function SyntheticColleagues() {
         <section id="sred" className="sc-section sc-section--tinted">
           <p className="eyebrow">The cost of a checkpoint</p>
           <h2>Hire the human half-priced?</h2>
-          <div className="two-column">
-            <div className="reading-copy">
+          <div className="two-column sred-layout">
+            <div className="reading-copy sred-copy">
               <p>
-                A human checkpoint costs money, and for a small business that cost is felt quickly. If you are in Canada,
-                one program can change the math: the Scientific Research and Experimental Development (SR&amp;ED) tax
-                incentive. Its most generous terms go to Canadian-controlled private corporations, who may earn a
-                refundable investment tax credit at the enhanced rate of 35%, up to the expenditure limit of $6M, according
-                to the Canada Revenue Agency. Because the enhanced credit is refundable, a qualifying company can receive
-                cash even when it owes no tax.
+                A human checkpoint costs money, and for a small business that cost is felt fast. If you are in Canada,
+                the SR&amp;ED tax incentive can change the math.
               </p>
               <p>
-                Businesses outside that group get less. The federal basic ITC rate is 15%. Provincial programs can add to
-                the federal credit. British Columbia, for example, has proposed raising its refundable limit from $3 million
-                to $6 million for SR&amp;ED qualified BC expenditures.
+                Canadian-controlled private corporations may earn a refundable credit at the enhanced 35% rate, up to a
+                $6M expenditure limit. Everyone else gets less: the federal basic rate is 15%, and provinces can add to it.
               </p>
               <p>
-                The harder question is eligibility. The program funds systematic investigation aimed at overcoming
-                technological uncertainty, not routine oversight. A person who reviews an agent’s daily output usually does
-                not qualify. A person who designs test methods for an agent, investigates why it fails on new kinds of cases,
-                or redesigns its decision rules may well qualify. Keep time logs and project notes from the start, because
-                the claim depends on evidence, not on your intentions.
-              </p>
-              <p>
-                Our SR&amp;ED partners work with clients on the claim itself, communicate with the Canada Revenue Agency on
-                their behalf, and advocate for their position when questions arise. In some cases, the awarded amount was
-                deposited directly by the CRA. Outcomes vary with the facts of each project, so treat this as a path to
-                evaluate, not a guarantee.
+                Our SR&amp;ED partners handle the claim and deal with the CRA on your behalf. Outcomes vary, so treat this
+                as a path to evaluate, not a guarantee.
               </p>
               <p>
                 This section is general information, not tax advice; confirm eligibility with a qualified advisor before you
@@ -274,6 +260,30 @@ export default function SyntheticColleagues() {
               </p>
             </div>
             <SrEdCalculator />
+            <aside className="eligibility-spotlight">
+              <p className="eyebrow">Spotlight · Eligibility</p>
+              <h3>Does your work qualify?</h3>
+              <p className="eligibility-spotlight__lede">
+                SR&amp;ED funds systematic investigation aimed at overcoming technological uncertainty, not routine oversight.
+              </p>
+              <div className="eligibility-spotlight__grid">
+                <div>
+                  <p className="eligibility-spotlight__tag">Usually does not qualify</p>
+                  <p>Reviewing an agent’s daily output</p>
+                </div>
+                <div>
+                  <p className="eligibility-spotlight__tag eligibility-spotlight__tag--yes">May qualify</p>
+                  <ul>
+                    <li>Designing test methods for an agent</li>
+                    <li>Investigating why it fails on new kinds of cases</li>
+                    <li>Redesigning its decision rules</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="eligibility-spotlight__note">
+                Keep time logs and project notes from day one. The claim depends on evidence, not intentions.
+              </p>
+            </aside>
           </div>
         </section>
 

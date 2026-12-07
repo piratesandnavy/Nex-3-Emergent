@@ -264,7 +264,7 @@ export default function SyntheticColleagues() {
         <section id="measure" className="sc-section">
           <div className="sc-split">
             <div className="reading-copy">
-              <p className="eyebrow">Start small</p>
+              <p className="eyebrow">Step one</p>
               <h2>Start small, and measure what changes</h2>
               <p>
                 The most common mistake we see is trying to automate everything at once. Choose one process that repeats, is
@@ -285,14 +285,14 @@ export default function SyntheticColleagues() {
         <section id="human" className="sc-section sc-section--tinted">
           <div className="sc-split">
             <div className="reading-copy">
-              <p className="eyebrow">Keep a human in charge</p>
+              <p className="eyebrow">Step two</p>
               <h2>Treat it as a new hire, not a trusted veteran</h2>
               <p>
                 One Harvard and Workato survey of more than 600 tech leaders, reported by Fortune, found that just 6% said they
                 fully trust agents with essential operations at all. That skepticism is healthy, and it applies to you.
               </p>
               <p>
-                Decide in advance what the system may do alone, what needs your approval, and what it should never touch.
+                <strong className="sc-leadin">Keep a human in charge.</strong> Decide in advance what the system may do alone, what needs your approval, and what it should never touch.
                 Anything involving money, legal commitments, or a customer’s personal information gets a human check.
                 Everything else can move faster, with spot checks.
               </p>
@@ -318,6 +318,7 @@ export default function SyntheticColleagues() {
                 At NEX3, we take teaching your team as a priority. It pays off the first time someone catches an error in the
                 automated system that can save a customer or money.
               </p>
+              <img src="/images/synthetic/sred-logo.png" alt="SR&amp;ED Education and Resources" className="sc-logo" loading="lazy" />
             </div>
             <Donut value={36} label="of workers say they have been trained to work with AI agents" caption="One recent study, People Managing People." />
           </div>

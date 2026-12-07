@@ -174,16 +174,19 @@ export default function SyntheticColleagues() {
 
         {/* Opening + stats */}
         <section className="sc-section">
+          <p className="eyebrow">The question</p>
+          <h2>With or Without Six-month Project?</h2>
           <div className="sc-split">
             <div className="reading-copy">
               <p>
-                If you run a small business, you have probably heard that AI will change everything. You may also have noticed
-                that most of the people saying so work for large companies with teams of engineers. You have a payroll to
-                meet, customers to call back, and a list of tasks that never gets shorter.
+                If you run a small business, you have probably heard that AI will change everything. Most of the people saying
+                so work for large companies with teams of engineers. You have a payroll to meet, customers to call back, and a
+                list of tasks that never gets shorter.
               </p>
               <p>
-                The question is not whether AI matters. It is whether it can help you without a six-month project and a budget
-                you do not have. The good news is that it can, and the change is already reaching ordinary offices.
+                The question is not whether AI matters. It is whether it can help you now. NEX3 steps in immediately: we start
+                with one task from your week, put an AI step to work on it right away, and measure the result with you. There is
+                no six-month roadmap in between.
               </p>
             </div>
             <StatBars

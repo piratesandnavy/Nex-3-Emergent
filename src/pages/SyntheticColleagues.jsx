@@ -162,7 +162,10 @@ export default function SyntheticColleagues() {
             <h1>Synthetic Colleagues</h1>
             <p className="dek">What changes when AI isn’t a tool, but a collaborator?</p>
             <p className="date">6 December 2026 · 7 minute read</p>
-            <p className="standfirst">Your business doesn’t need an AI department. It needs a helpful colleague.</p>
+            <p className="standfirst">
+              Your business doesn’t need an AI department. It needs a helpful colleague. NEX3 provides you everything and you
+              may be eligible for government tax refunds as well.
+            </p>
           </div>
           <div className="sc-hero__art">
             <SyntheticHero />

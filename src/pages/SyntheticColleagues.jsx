@@ -22,11 +22,51 @@ const SOURCES = [
 ];
 
 const DREAD = [
-  "Writing the same follow-up email for the fifth time.",
-  "Digging through invoices to find one missing number.",
-  "Answering the same three questions from new customers.",
-  "Summarizing a long supplier contract before a call.",
+  { text: "Writing the same follow-up email for the fifth time.", icon: "email" },
+  { text: "Digging through invoices to find one missing number.", icon: "invoice" },
+  { text: "Answering the same three questions from new customers.", icon: "support" },
+  { text: "Summarizing a long supplier contract before a call.", icon: "contract" },
 ];
+
+// Small line icons, one per pain point. Stroke uses the acid accent.
+const ICON_PATHS = {
+  email: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </>
+  ),
+  invoice: (
+    <>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h6M9 17h4M9 9h2" />
+    </>
+  ),
+  support: (
+    <>
+      <path d="M4 12a8 8 0 0 1 16 0" />
+      <rect x="3" y="12" width="4" height="6" rx="1.5" />
+      <rect x="17" y="12" width="4" height="6" rx="1.5" />
+      <path d="M19 18c0 2-2 3-5 3h-2" />
+    </>
+  ),
+  contract: (
+    <>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 12h6M9 16h6" />
+    </>
+  ),
+};
+
+function PainIcon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--acid)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sc-card__icon">
+      {ICON_PATHS[name]}
+    </svg>
+  );
+}
 
 function useReadingProgress() {
   const [pct, setPct] = useState(0);
@@ -206,9 +246,10 @@ export default function SyntheticColleagues() {
           <h2>AI is best at the work you already dread</h2>
           <ol className="sc-cards">
             {DREAD.map((d, i) => (
-              <li key={d} className="sc-card">
+              <li key={d.text} className="sc-card">
                 <span className="sc-card__num">{String(i + 1).padStart(2, "0")}</span>
-                <p>{d}</p>
+                <PainIcon name={d.icon} />
+                <p>{d.text}</p>
               </li>
             ))}
           </ol>

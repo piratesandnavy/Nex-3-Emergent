@@ -146,3 +146,6 @@
 @media (prefers-reduced-motion: reduce) {
   .blog-page .sc-hero-art__spoke, .blog-page .sc-hero-art__node, .blog-page .sc-bars__fill { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Pain point icons */
+.blog-page .sc-card__icon { width: 40px; height: 40px; flex: none; }

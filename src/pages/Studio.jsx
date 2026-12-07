@@ -153,23 +153,40 @@ function TriangleArt() {
   );
 }
 
-function OperatorArt() {
+// TileMile: a hex mesh of territory. Owned hexes glow; a secret mission marker sits outside.
+function HexArt() {
+  const R = 14;
+  const W = Math.sqrt(3) * R;
+  const cells = [];
+  for (let row = -1; row < 7; row += 1) {
+    for (let col = -1; col < 13; col += 1) {
+      const cx = col * W + (row % 2 ? W / 2 : 0) + 6;
+      const cy = row * R * 1.5 + 6;
+      const owned = Math.hypot(cx - 200, cy - 72) < 62;
+      cells.push({ cx, cy, owned, key: `${row}-${col}` });
+    }
+  }
+  const hexPoints = (cx, cy) =>
+    Array.from({ length: 6 }, (_, k) => {
+      const a = ((60 * k - 30) * Math.PI) / 180;
+      return `${(cx + R * Math.cos(a)).toFixed(1)},${(cy + R * Math.sin(a)).toFixed(1)}`;
+    }).join(" ");
   return (
-    <svg viewBox="0 0 500 150" preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden="true">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
       <rect width="500" height="150" fill="#0d0d0e" />
-      <g stroke="var(--paper)" strokeWidth="2" fill="none">
-        <path d="M30 32 v-12 h12" />
-        <path d="M470 32 v-12 h-12" />
-        <path d="M30 118 v12 h12" />
-        <path d="M470 118 v12 h-12" />
-      </g>
-      <line x1="164" y1="75" x2="306" y2="75" stroke="var(--paper)" strokeWidth="1.5" />
-      <rect x="120" y="54" width="44" height="42" rx="6" fill="var(--acid)" />
-      <path d="M142 66 v18 M133 75 h18" stroke="#0b0b0c" strokeWidth="3" strokeLinecap="round" />
-      <rect x="306" y="49" width="126" height="52" rx="8" fill="none" stroke="var(--paper)" strokeWidth="2" />
-      {[357, 369, 381].map((cx) => (
-        <circle key={cx} cx={cx} cy="75" r="3" fill="var(--acid)" />
+      {cells.map((c) => (
+        <polygon
+          key={c.key}
+          points={hexPoints(c.cx, c.cy)}
+          fill={c.owned ? "var(--acid)" : "none"}
+          fillOpacity={c.owned ? 0.16 : 0}
+          stroke={c.owned ? "var(--acid)" : "var(--paper)"}
+          strokeOpacity={c.owned ? 0.9 : 0.2}
+          strokeWidth="1"
+        />
       ))}
+      <rect x="352" y="31" width="10" height="10" fill="none" stroke="var(--paper)" strokeWidth="1.5" transform="rotate(45 357 36)" />
+      <circle cx="357" cy="36" r="2" fill="var(--acid)" />
     </svg>
   );
 }
@@ -247,12 +264,12 @@ const ARCHIVE = [
     href: "/blog",
   },
   {
-    id: "operator-os",
-    type: "Prototype",
-    year: "2024",
-    title: "Operator OS",
-    body: "A lightweight way to string together tools, models, and tasks into repeatable operators.",
-    Art: OperatorArt,
+    id: "tilemile",
+    type: "Prototype · Steam",
+    year: "2027",
+    title: "TileMile",
+    body: "A PC strategy game on Steam where players must own and protect their territory and fulfill secret missions to win.",
+    Art: HexArt,
   },
   {
     id: "synthetic-colleagues",

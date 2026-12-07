@@ -222,7 +222,7 @@ const ARCHIVE = [
     id: "future-interface-index",
     type: "Interactive Fiction/Drama",
     year: "2026",
-    title: "Fiction Streams Crowd Drama Website",
+    title: "Fiction Streams",
     body: "A living platform of crowd-created content shaping what’s next in the fiction/drama space.",
     Art: TerrainArt,
     size: "lg",
@@ -256,11 +256,12 @@ const ARCHIVE = [
   },
   {
     id: "synthetic-colleagues",
-    type: "Essay",
-    year: "2025",
+    type: "Interactive Essay",
+    year: "2026",
     title: "Synthetic Colleagues",
     body: "What changes when AI isn’t a tool, but a collaborator?",
     Art: RibbonArt,
+    href: "/blog/synthetic-colleagues",
   },
 ];
 

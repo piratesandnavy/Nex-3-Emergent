@@ -270,6 +270,7 @@ const ARCHIVE = [
     title: "TileMile",
     body: "A PC strategy game on Steam where players must own and protect their territory and fulfill secret missions to win.",
     Art: HexArt,
+    href: "/studio/tilemile",
   },
   {
     id: "synthetic-colleagues",

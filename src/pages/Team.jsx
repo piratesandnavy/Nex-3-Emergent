@@ -218,14 +218,14 @@ function CTAButton({ cta }) { return ( <button type="button" onClick={cta.onClic
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <CTAButton cta={{ label: "Springboard Alumni", onClick: scrollToSpringboard }} />
                 <div className="flex items-center">
-                  {SPRINGBOARD_ALUMNI.map((a, idx) => (
+                  {[...SPRINGBOARD_ALUMNI].reverse().map((a, idx) => (
                     <img
                       key={a.name}
                       src={a.image.startsWith("http") ? a.image : `${SITE_BASE}${a.image}`}
                       alt={a.name}
                       title={a.name}
                       loading="lazy"
-                      className={`h-16 w-16 rounded-full border-2 border-[var(--ink)] object-cover ${idx > 0 ? "-ml-4" : ""}`}
+                      className={`h-9 w-9 rounded-full border-2 border-[var(--ink)] object-cover ${idx > 0 ? "-ml-3" : ""}`}
                       style={{ objectPosition: a.pos }}
                     />
                   ))}

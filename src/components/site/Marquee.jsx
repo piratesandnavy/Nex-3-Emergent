@@ -4,14 +4,14 @@ const WORDS = [
   "PLAN",
   "NO 6-MONTH DECKS",
   "NEX3iDEAS",
-  "NEX3Ai",
   "BUILD",
+  "NEX3Ai",
   "NEX3Studio",
   "NEX3Agents",
   "NO HYPE",
   "NEX3Workshops",
-  "HIRE",
   "NO JARGON",
+  "HIRE",
   "BOOK A CALL",
 ];
 

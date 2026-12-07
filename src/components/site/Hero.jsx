@@ -87,7 +87,7 @@ export default function Hero() {
             <Line key={i} delay={base + i * 0.12}>
               {i === 1 ? (
                 <span>
-                  in the AI <span className="text-[var(--acid)]">Economy.</span>
+                  in the <span className="text-[var(--acid)]">AI Economy.</span>
                 </span>
               ) : (
                 l

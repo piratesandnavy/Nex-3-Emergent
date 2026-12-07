@@ -1,0 +1,365 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Nex3Logo from "@/components/site/Nex3Logo";
+import { TaskSorter, MeasureSavings, SrEdCalculator, ThreeSteps } from "@/components/blog/SyntheticTools";
+import "@/pages/blog.css";
+import "@/pages/synthetic.css";
+
+const TITLE = "Synthetic Colleagues: What Changes When AI Is a Collaborator | NEX3 Studio";
+const DESCRIPTION =
+  "What changes when AI isn’t a tool but a collaborator. A practical guide for small businesses: start small, measure, keep a human in charge, and teach your team.";
+const BOOKING_URL = "https://cal.com/purmehdi/30min";
+
+const SOURCES = [
+  { label: "BCG, AI at Work 2026", href: "https://www.bcg.com/" },
+  { label: "Fortune, Harvard/Workato agent survey", href: "https://fortune.com/" },
+  { label: "People Managing People, AI Limbo Report", href: "https://www.cpapracticeadvisor.com/" },
+  { label: "Canada Revenue Agency, SR&ED", href: "https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program.html" },
+  { label: "RCGT, Corporate tax rates 2026", href: "https://www.rcgt.com/" },
+  { label: "Government of British Columbia, SR&ED", href: "https://www2.gov.bc.ca/" },
+];
+
+function useReadingProgress() {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setPct(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+  return pct;
+}
+
+function usePageMeta() {
+  useEffect(() => {
+    const prevTitle = document.title;
+    let meta = document.querySelector('meta[name="description"]');
+    const created = !meta;
+    if (created) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    const prevDesc = meta.getAttribute("content");
+    document.title = TITLE;
+    meta.setAttribute("content", DESCRIPTION);
+    window.scrollTo(0, 0);
+    return () => {
+      document.title = prevTitle;
+      if (created) meta.remove();
+      else if (prevDesc != null) meta.setAttribute("content", prevDesc);
+    };
+  }, []);
+}
+
+const jump = (id) => (e) => {
+  e.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+function Brand({ className = "" }) {
+  return (
+    <Link className={`brand ${className}`} to="/" aria-label="NEX3 Consulting Inc. home">
+      <Nex3Logo animate={false} color="currentColor" className="brand-logo" testId="sc-brand-logo" />
+      <span>NEX3 Consulting Inc.</span>
+    </Link>
+  );
+}
+
+export default function SyntheticColleagues() {
+  usePageMeta();
+  const progress = useReadingProgress();
+
+  return (
+    <div className="blog-page" data-testid="synthetic-page">
+      <div className="progress-wrap" aria-label={`Reading progress: ${progress}%`}>
+        <span>Reading progress</span>
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${progress}%` }} />
+        </div>
+        <strong>{progress}%</strong>
+      </div>
+
+      <header className="site-header">
+        <Brand />
+        <nav aria-label="Article navigation">
+          <a href="#helpful" onClick={jump("helpful")}>Start</a>
+          <a href="#measure" onClick={jump("measure")}>Measure</a>
+          <a href="#human" onClick={jump("human")}>Human</a>
+          <a href="#team" onClick={jump("team")}>Team</a>
+          <a href="#sred" onClick={jump("sred")}>SR&amp;ED</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        {/* Hero */}
+        <section className="hero">
+          <img className="botanical botanical-hero" alt="" aria-hidden="true" src="/images/blog/botanical-branch.webp" />
+          <div className="hero-copy">
+            <h1>Synthetic Colleagues</h1>
+            <p className="dek">What changes when AI isn’t a tool, but a collaborator?</p>
+            <p className="date">6 December 2026 · 7 minute read</p>
+            <p className="standfirst">
+              Your business doesn’t need an AI department. It needs a helpful colleague.
+            </p>
+          </div>
+        </section>
+
+        {/* Opening */}
+        <section id="helpful" className="sc-section">
+          <p className="eyebrow">The question</p>
+          <h2>Not whether AI matters, but whether it can help without a six-month project</h2>
+          <div className="reading-copy">
+            <p>
+              If you run a small business, you have probably heard that AI will change everything. You may also have
+              noticed that most of the people saying so work for large companies with teams of engineers. You have a
+              payroll to meet, customers to call back, and a list of tasks that never gets shorter. The question is not
+              whether AI matters. It is whether it can help you without a six-month project and a budget you do not have.
+            </p>
+            <p>
+              The good news is that it can, and the change is already reaching ordinary offices. Many of the workers
+              now using AI agents are not in tech companies. They are doing bookkeeping, scheduling, customer follow-up,
+              and research, the same jobs you do.
+            </p>
+          </div>
+          <div className="sc-stat-row">
+            <div className="sc-stat">
+              <strong>30%</strong>
+              <span>Organizations with AI agents in workflows, 2026</span>
+            </div>
+            <div className="sc-stat">
+              <strong>13%</strong>
+              <span>The same measure a year earlier</span>
+            </div>
+          </div>
+          <p className="section-intro">
+            More than twice as many respondents as last year say their organizations have integrated AI agents into
+            workflows, according to BCG’s 2026 AI at Work survey.
+          </p>
+        </section>
+
+        {/* Where AI helps */}
+        <section className="sc-section sc-section--tinted">
+          <p className="eyebrow">Where to begin</p>
+          <h2>AI is best at the work you already dread</h2>
+          <div className="two-column">
+            <div className="reading-copy">
+              <p>Think about the parts of your week that drain you:</p>
+              <ul className="sc-list">
+                <li>Writing the same follow-up email for the fifth time.</li>
+                <li>Digging through invoices to find one missing number.</li>
+                <li>Answering the same three questions from new customers.</li>
+                <li>Summarizing a long supplier contract before a call.</li>
+              </ul>
+              <p>These tasks are repetitive, time-consuming, and rarely the reason you started your business.</p>
+            </div>
+            <div className="reading-copy">
+              <p>
+                That is where AI tends to help most right away. It can draft, sort, summarize, and check. It can read a
+                stack of messages and tell you which ones need an answer today.
+              </p>
+              <aside className="sc-callout">
+                It does not need to replace you to save you hours each week. It only needs to take over the parts that
+                do not require your judgment.
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        {/* Start small */}
+        <section id="measure" className="sc-section">
+          <p className="eyebrow">Start small</p>
+          <h2>Start small, and measure what changes</h2>
+          <div className="two-column">
+            <div className="reading-copy">
+              <p>
+                The most common mistake we see is trying to automate everything at once. A better approach is to choose
+                one process that repeats, is easy to measure, and would not be disastrous if it went wrong for a week.
+                Quote requests are a good example. Invoice reminders are another.
+              </p>
+              <p>
+                Before you start, write down how long the task takes now and roughly how often it happens. After a month,
+                compare. If the numbers did not move, you have learned something useful for almost no money. If they did,
+                you have a pattern you can repeat in the next area.
+              </p>
+              <p>At NEX3, we provide our clients with this support as standard service.</p>
+            </div>
+            <MeasureSavings />
+          </div>
+        </section>
+
+        {/* Human in charge */}
+        <section id="human" className="sc-section sc-section--tinted">
+          <p className="eyebrow">Keep a human in charge</p>
+          <h2>Treat it as a new hire, not a trusted veteran</h2>
+          <div className="two-column">
+            <div className="reading-copy">
+              <p>
+                There is a temptation to treat an AI system as if it were a fully trusted employee on day one. Do not do
+                that. One Harvard and Workato survey of more than 600 tech leaders, reported by Fortune, found that just 6%
+                said they fully trust agents with essential operations at all. That skepticism is healthy, and it applies
+                to you.
+              </p>
+              <p>
+                Decide in advance what the system may do alone, what needs your approval, and what it should never touch.
+                A sensible rule for a small business is that anything involving money, legal commitments, or a
+                customer’s personal information gets a human check. Everything else can move faster, with spot checks.
+              </p>
+              <p>Give the system a clear role and review its work the way you would review a new hire’s first month.</p>
+            </div>
+            <TaskSorter />
+          </div>
+        </section>
+
+        {/* Team */}
+        <section id="team" className="sc-section">
+          <p className="eyebrow">Your people</p>
+          <h2>Your team needs to learn too</h2>
+          <div className="reading-copy">
+            <p>
+              If you have employees, or a bookkeeper or consultant who works with you, the change will touch them. People
+              who feel left out of an AI rollout tend to resist it, quietly or openly. People who are taught to use it tend
+              to find it useful.
+            </p>
+            <p>
+              Yet only 36% of workers say they have received training on how to work with AI agents, according to one
+              recent study. At NEX3, we take teaching your team as a priority, and it pays off the first time someone
+              catches an error in the automated system that can save a customer or money.
+            </p>
+          </div>
+        </section>
+
+        {/* SR&ED */}
+        <section id="sred" className="sc-section sc-section--tinted">
+          <p className="eyebrow">The cost of a checkpoint</p>
+          <h2>Hire the human half-priced?</h2>
+          <div className="two-column">
+            <div className="reading-copy">
+              <p>
+                A human checkpoint costs money, and for a small business that cost is felt quickly. If you are in Canada,
+                one program can change the math: the Scientific Research and Experimental Development (SR&amp;ED) tax
+                incentive. Its most generous terms go to Canadian-controlled private corporations, who may earn a
+                refundable investment tax credit at the enhanced rate of 35%, up to the expenditure limit of $6M, according
+                to the Canada Revenue Agency. Because the enhanced credit is refundable, a qualifying company can receive
+                cash even when it owes no tax.
+              </p>
+              <p>
+                Businesses outside that group get less. The federal basic ITC rate is 15%. Provincial programs can add to
+                the federal credit. British Columbia, for example, has proposed raising its refundable limit from $3 million
+                to $6 million for SR&amp;ED qualified BC expenditures.
+              </p>
+              <p>
+                The harder question is eligibility. The program funds systematic investigation aimed at overcoming
+                technological uncertainty, not routine oversight. A person who reviews an agent’s daily output usually does
+                not qualify. A person who designs test methods for an agent, investigates why it fails on new kinds of cases,
+                or redesigns its decision rules may well qualify. Keep time logs and project notes from the start, because
+                the claim depends on evidence, not on your intentions.
+              </p>
+              <p>
+                Our SR&amp;ED partners work with clients on the claim itself, communicate with the Canada Revenue Agency on
+                their behalf, and advocate for their position when questions arise. In some cases, the awarded amount was
+                deposited directly by the CRA. Outcomes vary with the facts of each project, so treat this as a path to
+                evaluate, not a guarantee.
+              </p>
+              <p>
+                This section is general information, not tax advice; confirm eligibility with a qualified advisor before you
+                plan around it.
+              </p>
+            </div>
+            <SrEdCalculator />
+          </div>
+        </section>
+
+        {/* Simple way to begin */}
+        <section className="sc-section">
+          <p className="eyebrow">A simple way to begin</p>
+          <h2>Three repeatable steps</h2>
+          <p className="section-intro">
+            Three repeatable steps work for most small businesses. Sign up for NEX3 Founders Program and:
+          </p>
+          <ThreeSteps />
+          <ol className="sc-list">
+            <li>Pick one task that repeats every week. Make it specific, such as “turn each new lead into a drafted reply within an hour.”</li>
+            <li>Set a human checkpoint and a measure. Decide who reviews the output and what success looks like, such as response time or hours saved.</li>
+            <li>Review monthly, then expand. Keep what works, fix what does not, and add the next task only after the first one runs reliably.</li>
+          </ol>
+          <p className="reading-copy">
+            Repeat that cycle and you will have a working system in a few months, built on your own results rather than
+            someone else’s hype.
+          </p>
+        </section>
+
+        {/* Professionals */}
+        <section className="sc-section sc-section--tinted">
+          <p className="eyebrow">Beyond business owners</p>
+          <h2>Where professionals fit in</h2>
+          <div className="reading-copy">
+            <p>
+              Maybe you are not running a business. Maybe you are an accountant, a teacher, a nurse, a real estate agent,
+              or simply someone whose partner, parent, or friend keeps asking what this AI thing is. The same logic applies.
+              Start with the task that wastes your time.
+            </p>
+            <p>
+              At NEX3, we work with small business owners and professionals who want practical AI without the jargon or the
+              overbuilt systems. We start with your actual work, explain each step in plain language, and measure the results
+              with you. For the SR&amp;ED side, our partners handle the CRA interface and advocacy so you can focus on running
+              the business.
+            </p>
+          </div>
+        </section>
+
+        {/* Sources */}
+        <section id="sources" className="sources">
+          <h2>Sources</h2>
+          <div className="source-links">
+            {SOURCES.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="nex3-cta sc-cta" aria-labelledby="sc-cta-title">
+          <div className="nex3-cta__brand">
+            <Link className="nex3-cta__logo" to="/" aria-label="NEX3 Inc. home">
+              <Nex3Logo animate={false} color="currentColor" testId="sc-cta-logo" />
+              <span>Inc.</span>
+            </Link>
+            <span className="nex3-cta__tag">Advisory · Plan / Build / Hire</span>
+          </div>
+          <div>
+            <p className="nex3-cta__eyebrow">Your next decision</p>
+            <h2 className="nex3-cta__title" id="sc-cta-title">
+              If you would like help choosing your first task, reach out.
+            </h2>
+            <p className="nex3-cta__text">
+              We will talk it through with you, step by step, in plain language. No jargon, no hype, no six-month decks.
+            </p>
+          </div>
+          <div className="nex3-cta__actions">
+            <a className="nex3-cta__btn nex3-cta__btn--primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+              Book a call with NEX3 consultants <span aria-hidden="true">→</span>
+            </a>
+            <Link className="nex3-cta__btn nex3-cta__btn--ghost" to="/studio">
+              Back to the studio <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="blog-footer">
+        <Brand className="footer-brand" />
+        <a href="#top" onClick={jump("top")}>Back to top ↑</a>
+      </footer>
+    </div>
+  );
+}

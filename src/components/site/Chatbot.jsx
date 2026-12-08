@@ -368,7 +368,8 @@ export default function Chatbot() {
     const gap = 16;
     // Keep the form below the chat window's own close button, which floats over the history.
     const closeButton = panel.current?.querySelector(".nex3-chat-close")?.getBoundingClientRect();
-    const topInset = closeButton ? Math.max(gap, closeButton.bottom - view.top + 12) : gap;
+    const overlapsClose = closeButton && closeButton.left < box.right && closeButton.right > box.left;
+    const topInset = overlapsClose ? Math.max(gap, closeButton.bottom - view.top + 12) : gap;
     let delta = 0;
     if (box.height + topInset + gap > view.height || box.top < view.top + topInset) delta = box.top - view.top - topInset;
     else if (box.bottom > view.bottom) delta = box.bottom - view.bottom + gap;

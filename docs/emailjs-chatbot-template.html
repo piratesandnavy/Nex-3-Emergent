@@ -1,0 +1,31 @@
+<!--
+  EmailJS template for "Message the team" chatbot escalations.
+  Paste this into EmailJS > Email Templates > (template) > Content > Edit Content (code editor).
+  Settings for the same template (see CHATBOT.md):
+    Subject:   New Nex3 Chatbot Inquiry – {{customer_name}}
+    To Email:  nex3info@gmail.com        (fixed; never a template variable)
+    From Name: Nex3 Website Chatbot
+    Reply To:  {{reply_to}}
+  Double braces {{ }} are HTML-escaped by EmailJS. Do not change them to triple braces.
+-->
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1d1d1f; font-size: 14px; line-height: 1.55; max-width: 720px;">
+  <h2 style="margin: 0 0 4px; font-size: 18px; color: #0b0b0c;">New chatbot inquiry</h2>
+  <p style="margin: 0 0 16px; color: #6b6b70;">A visitor used “Message the team” in the Nex3 AI Assistant. Reply to this email to answer them directly.</p>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; width: 170px; vertical-align: top;">Full name</td><td style="padding: 6px 0;">{{customer_name}}</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Email</td><td style="padding: 6px 0;">{{customer_email}}</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Phone</td><td style="padding: 6px 0;">{{customer_phone}} ({{customer_country}})</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Conversation ID</td><td style="padding: 6px 0;">{{conversation_id}}</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Submitted</td><td style="padding: 6px 0;">{{submitted_at}} ({{time_zone}}) · {{submitted_at_utc}} UTC</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Conversation started</td><td style="padding: 6px 0;">{{conversation_started}}</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Source page</td><td style="padding: 6px 0;">{{source_url}}</td></tr>
+    <tr><td style="padding: 6px 12px 6px 0; color: #6b6b70; vertical-align: top;">Consent</td><td style="padding: 6px 0;">{{consent}}</td></tr>
+  </table>
+
+  <h3 style="margin: 0 0 6px; font-size: 15px; color: #0b0b0c;">Additional message</h3>
+  <div style="white-space: pre-wrap; margin-bottom: 18px; padding: 12px; border: 1px solid #e6e6e8; border-radius: 8px;">{{customer_message}}</div>
+
+  <h3 style="margin: 0 0 6px; font-size: 15px; color: #0b0b0c;">Chatbot conversation ({{message_count}} messages)</h3>
+  <div style="white-space: pre-wrap; padding: 12px; border: 1px solid #e6e6e8; border-radius: 8px; background: #f7f7f8; font-size: 13px;">{{transcript}}</div>
+</div>

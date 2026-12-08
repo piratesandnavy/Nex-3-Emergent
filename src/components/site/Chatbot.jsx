@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, forwardRef, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -20,6 +20,9 @@ import {
   X,
 } from "lucide-react";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import EscalationForm, { CONSENT_TEXT, EMPTY_CONTACT_DRAFT } from "@/components/site/EscalationForm";
+import { EmailDeliveryError, recordSent, sendEscalationEmail, spamCheck } from "@/components/site/emailDelivery";
+import { buildEscalationRecord, createGreeting, createMessage, ensureConversation, toApiMessages } from "@/components/site/chatTranscript";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || process.env.REACT_APP_API_URL || "https://nex-3-api.vercel.app"}/api/chat`;
 const FAQ_STORAGE_KEY = "nex3-faq-chat-v4";
@@ -114,6 +117,9 @@ const loadStored = (key, fallback) => {
   return fallback;
 };
 
+// Restores this browser tab's conversation, or starts a new one with its own id.
+const loadThread = (key, greeting) => ensureConversation(loadStored(key, null) ?? [createGreeting(greeting)]);
+
 const firstName = (name) => name.trim().split(/\s+/)[0] || "";
 
 function confirmationMessage({ name = "", company = "" }) {
@@ -124,18 +130,22 @@ function confirmationMessage({ name = "", company = "" }) {
   return `${thanks}\n\nI’ve received ${subject}. We’ll review what you’re working on and get back to you within 1–2 business days.\n\nIn the meantime, feel free to ask me anything about our services, workshops, or how we typically work with clients.`;
 }
 
-function Escalation({ onNavigate }) {
+const Escalation = forwardRef(function Escalation({ formId, expanded, onToggle }, triggerRef) {
   return (
     <div className="nex3-chat-escalate" role="group" aria-label="Escalate to a human at Nex3">
       <p><UserRound aria-hidden="true" /><span>Escalate to human</span></p>
       <div className="nex3-chat-escalate-actions">
-        <a href="/#contact" onClick={onNavigate}>Message the team</a>
+        <button ref={triggerRef} type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={expanded ? formId : undefined}>Message the team</button>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a call</a>
         <a href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
       </div>
     </div>
   );
-}
+});
+
+// Hands a consented escalation to EmailJS. Resolves to { accepted: true } only when
+// EmailJS confirms it accepted the email for delivery; anything else is a failure.
+const sendContactRequest = (record) => sendEscalationEmail(record, CONSENT_TEXT);
 
 const canAutoFocus = () =>
   typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
@@ -147,7 +157,7 @@ export default function Chatbot() {
     initial.current = {
       mode: "faq",
       submission: storedSubmission,
-      messages: loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]),
+      messages: loadThread(FAQ_STORAGE_KEY, FAQ_GREETING),
     };
   }
   const [mode, setMode] = useState(initial.current.mode);
@@ -162,6 +172,14 @@ export default function Chatbot() {
   const inputRef = useRef(null);
   const historyRef = useRef(null);
   const requestRef = useRef(null);
+  // Inline "Message the team" form: which escalation block it is open under, plus a draft kept across collapse/reopen.
+  const [contactFor, setContactFor] = useState(null);
+  const [contactDraft, setContactDraft] = useState(EMPTY_CONTACT_DRAFT);
+  const [contactStatus, setContactStatus] = useState("idle");
+  const escalationTriggers = useRef(new Map());
+  const contactStartedAt = useRef(0);
+
+  useEffect(() => { setContactFor(null); }, [mode]);
 
   useEffect(() => {
     sessionStorage.setItem(mode === "post" ? POST_STORAGE_KEY : FAQ_STORAGE_KEY, JSON.stringify(messages));
@@ -175,10 +193,11 @@ export default function Chatbot() {
         email: (detail?.email || "").trim(),
         company: (detail?.company || "").trim(),
       };
-      const postGreeting = { role: "assistant", content: confirmationMessage(detail || {}) };
+      const postGreeting = createGreeting(confirmationMessage(detail || {}));
       sessionStorage.setItem(POST_STORAGE_KEY, JSON.stringify([postGreeting]));
       sessionStorage.setItem(SUBMISSION_STORAGE_KEY, JSON.stringify(nextSubmission));
       setSubmission(nextSubmission);
+      setContactFor(null);
       setMode("post");
       setMessages([postGreeting]);
       setOpen(true);
@@ -191,7 +210,7 @@ export default function Chatbot() {
   useEffect(() => {
     const handleOpen = () => {
       setMode("faq");
-      setMessages(loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]));
+      setMessages(loadThread(FAQ_STORAGE_KEY, FAQ_GREETING));
       setError("");
       setActiveNav("assistant");
       setOpen(true);
@@ -207,7 +226,7 @@ export default function Chatbot() {
     const handleKey = (event) => {
       if (event.key === "Escape") setOpen(false);
       if (event.key !== "Tab" || !panel.current) return;
-      const focusable = [...panel.current.querySelectorAll("button:not(:disabled), input:not(:disabled), a[href]")];
+      const focusable = [...panel.current.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]")];
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -242,10 +261,10 @@ export default function Chatbot() {
     requestRef.current?.abort();
     setError("");
     setActiveNav(item.label);
-    setMessages((current) => [...current, { role: "user", content: item.label }]);
+    setMessages((current) => [...current, createMessage("user", item.label)]);
     setLoading(true);
     window.setTimeout(() => {
-      setMessages((current) => [...current, { role: "assistant", content: item.answer, cta: item.cta || null }]);
+      setMessages((current) => [...current, createMessage("assistant", item.answer, { cta: item.cta || null })]);
       setLoading(false);
     }, 550);
   };
@@ -255,7 +274,7 @@ export default function Chatbot() {
     if (!text || loading) return;
     setError("");
     setInput("");
-    const userMessage = { role: "user", content: text.slice(0, MAX_MESSAGE_LENGTH) };
+    const userMessage = createMessage("user", text.slice(0, MAX_MESSAGE_LENGTH));
     const nextMessages = [...messages, userMessage];
     setMessages(nextMessages);
     setLoading(true);
@@ -264,7 +283,7 @@ export default function Chatbot() {
       window.setTimeout(() => {
         setMessages((current) => [
           ...current,
-          { role: "assistant", content: topic.answer, cta: topic.cta || null },
+          createMessage("assistant", topic.answer, { cta: topic.cta || null }),
         ]);
         setLoading(false);
       }, 550);
@@ -277,16 +296,16 @@ export default function Chatbot() {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({
-          messages: nextMessages.slice(-10),
+          messages: toApiMessages(nextMessages.slice(-10)),
           submissionContext: mode === "post" ? submission : null,
         }),
         signal: controller.signal,
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || typeof body.reply !== "string") throw new Error(body.error || "Assistant unavailable");
-      setMessages((current) => [...current, { role: "assistant", content: body.reply, escalate: needsHuman(body.reply) }]);
+      setMessages((current) => [...current, createMessage("assistant", body.reply, { escalate: needsHuman(body.reply) })]);
     } catch (requestError) {
-      if (requestError.name !== "AbortError") setMessages((current) => [...current, { role: "assistant", content: UNANSWERED_MESSAGE, escalate: true }]);
+      if (requestError.name !== "AbortError") setMessages((current) => [...current, createMessage("assistant", UNANSWERED_MESSAGE, { escalate: true })]);
     } finally {
       if (requestRef.current === controller) requestRef.current = null;
       setLoading(false);
@@ -302,7 +321,7 @@ export default function Chatbot() {
 
   const openFaqWindow = () => {
     setMode("faq");
-    setMessages(loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]));
+    setMessages(loadThread(FAQ_STORAGE_KEY, FAQ_GREETING));
     setError("");
     setActiveNav("assistant");
     setOpen(true);
@@ -312,7 +331,75 @@ export default function Chatbot() {
     if (loading) return;
     setActiveNav("assistant");
     setError("");
-    if (mode === "faq") setMessages([{ role: "assistant", content: FAQ_GREETING }]);
+    if (mode === "faq") {
+      setContactFor(null);
+      setMessages([createGreeting(FAQ_GREETING)]);
+    }
+  };
+
+  const toggleContact = (index) => {
+    if (contactFor === index) {
+      setContactFor(null);
+      return;
+    }
+    if (contactStatus === "sent") {
+      setContactDraft((draft) => ({ ...draft, message: "", consent: false }));
+    }
+    if (contactStatus !== "sending") setContactStatus("idle");
+    if (!contactStartedAt.current) contactStartedAt.current = Date.now();
+    if (!contactDraft.email && submission?.email) {
+      setContactDraft((draft) => ({ ...draft, email: draft.email || submission.email }));
+    }
+    setContactFor(index);
+  };
+
+  const closeContact = () => {
+    const trigger = escalationTriggers.current.get(contactFor);
+    setContactFor(null);
+    window.requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
+
+  // Scroll the chat history (not the page) so the expanded form is in view.
+  const revealContact = (element) => {
+    const history = historyRef.current;
+    if (!history || !element) return;
+    const view = history.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const gap = 16;
+    // Keep the form below the chat window's own close button, which floats over the history.
+    const closeButton = panel.current?.querySelector(".nex3-chat-close")?.getBoundingClientRect();
+    const overlapsClose = closeButton && closeButton.left < box.right && closeButton.right > box.left;
+    const topInset = overlapsClose ? Math.max(gap, closeButton.bottom - view.top + 12) : gap;
+    let delta = 0;
+    if (box.height + topInset + gap > view.height || box.top < view.top + topInset) delta = box.top - view.top - topInset;
+    else if (box.bottom > view.bottom) delta = box.bottom - view.bottom + gap;
+    if (!delta) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    history.scrollTo({ top: history.scrollTop + delta, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const submitContact = async ({ honeypot, ...details }) => {
+    if (contactStatus === "sending") return;
+    setContactStatus("sending");
+    try {
+      const blocked = spamCheck({ honeypot, startedAt: contactStartedAt.current });
+      if (blocked) throw new EmailDeliveryError(blocked);
+      // Built only now, after the visitor ticked consent and pressed Send.
+      const record = buildEscalationRecord({ messages, contact: details });
+      const result = await sendContactRequest(record);
+      if (result?.accepted !== true) throw new EmailDeliveryError("unconfirmed");
+      recordSent();
+      contactStartedAt.current = 0;
+      setContactStatus("sent");
+    } catch (sendError) {
+      // Diagnostic only: a reason code and EmailJS's own error text, never visitor details.
+      console.warn("[Nex3 chat] Message the team: email not sent.", {
+        reason: sendError?.code || "unexpected",
+        ...(sendError?.status ? { status: sendError.status } : {}),
+        ...(sendError?.detail ? { detail: sendError.detail } : {}),
+      });
+      setContactStatus("error");
+    }
   };
 
   const showHome = mode === "faq" && messages.length === 1;
@@ -394,7 +481,8 @@ export default function Chatbot() {
                     </div>
                   )
                 ) : (
-                  <div key={`${message.role}-${index}`} className={message.cta || message.escalate ? "nex3-chat-reply" : undefined}>
+                  <Fragment key={`${message.role}-${index}`}>
+                  <div className={message.cta || message.escalate ? "nex3-chat-reply" : undefined}>
                     <div className={`nex3-chat-message ${message.role}`}>{message.content}</div>
                     {message.cta && (
                       <a
@@ -409,8 +497,33 @@ export default function Chatbot() {
                         <ArrowRight aria-hidden="true" />
                       </a>
                     )}
-                    {message.escalate && <Escalation onNavigate={() => setOpen(false)} />}
+                    {message.escalate && (
+                      <Escalation
+                        ref={(node) => { if (node) escalationTriggers.current.set(index, node); else escalationTriggers.current.delete(index); }}
+                        formId={`nex3-contact-${index}`}
+                        expanded={contactFor === index}
+                        onToggle={() => toggleContact(index)}
+                      />
+                    )}
                   </div>
+                  {/* Rendered after the reply (not inside it) so opening the form never reflows the original message or escalation card. */}
+                  {message.escalate && (
+                    <AnimatePresence initial={false}>
+                      {contactFor === index && (
+                        <EscalationForm
+                          key="contact-form"
+                          id={`nex3-contact-${index}`}
+                          values={contactDraft}
+                          onChange={setContactDraft}
+                          status={contactStatus}
+                          onSubmit={submitContact}
+                          onClose={closeContact}
+                          onReveal={revealContact}
+                        />
+                      )}
+                    </AnimatePresence>
+                  )}
+                  </Fragment>
                 ))}
                 {loading && <div className="nex3-chat-message assistant nex3-chat-typing" aria-label="Assistant is typing"><i /><i /><i /></div>}
                 {error && <div className="nex3-chat-error" role="alert">{error}</div>}

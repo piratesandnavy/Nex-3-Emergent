@@ -12,8 +12,25 @@ Chat messages and the minimum submission context (first name, email, and company
 - `server/app.js`: validated, rate-limited `POST /api/chat` with bounded history and safe errors.
 - `api/chat.js`: serverless adapter matching the existing API pattern.
 - `src/index.css`: native Nex3 styling, focus states, responsive behavior, and reduced motion.
+- `src/components/site/EscalationForm.jsx`: inline “Connect with our team” form opened by “Message the team” in the “Escalate to human” card. It renders below that card inside the scrolling conversation, so the original messages, card, sidebar and composer never change. It keeps its draft when collapsed, validates name, email, optional phone (with country code) and message, requires consent, shows a spinner while sending, and shows “Thank you, [First Name]! …” only after EmailJS accepts the email (HTTP 200). Any failure shows “We couldn't send your message right now. Please try again or email us directly at nex3info@gmail.com.” and keeps the visitor’s details for a retry.
+- `src/components/site/chatTranscript.js`: gives every chat message an id and timestamp and every conversation an id (`N3-YYYYMMDD-XXXXXXXX`, reset by “New Chat”). When the visitor consents and submits the form, it builds the transcript from the conversation they can see: chronological, labelled “Visitor” / “Nex3 AI Assistant”, de-duplicated, and limited to message text (no prompts, keys, internal ids or UI flags). The record also includes conversation start time, submission time, visitor time zone, source page (no query string or fragment) and the visitor’s additional message. Long chats keep the opening and latest messages within a 30,000-character limit (EmailJS rejects requests over roughly 50 KB). The chat API still receives only `role` and `content`.
+- `src/components/site/emailDelivery.js`: sends the consented record to EmailJS (`POST https://api.emailjs.com/api/v1.0/email/send`) with a 20-second timeout, plus client-side spam checks: a hidden honeypot field, a 3-second minimum fill time, and at most 3 sends per browser session with 30 seconds between them. Failures are logged to the console as a reason code and EmailJS’s own error text only, never visitor details.
+- `docs/emailjs-chatbot-template.html`: the EmailJS email template (content and settings).
 
 Career submissions and the `/audit` free-tool form do not activate post-submission chat.
+
+## “Message the team” email setup (EmailJS)
+
+The site is static (GitHub Pages), so the form sends from the visitor’s browser through EmailJS. No backend, n8n, Gmail password or EmailJS private key is involved.
+
+1. In the EmailJS dashboard (Email Services), connect the nex3info@gmail.com Gmail account and note the **Service ID**.
+2. In Email Templates, create a template and note the **Template ID**. Settings: Subject `New Nex3 Chatbot Inquiry – {{customer_name}}`; To Email `nex3info@gmail.com` (typed in, not a variable, so visitors cannot change it); From Name `Nex3 Website Chatbot`; Reply To `{{reply_to}}`. Paste `docs/emailjs-chatbot-template.html` into the content code editor.
+3. In Account, copy the **Public Key**. Under Security, restrict allowed origins to `https://nex3.xyz` and `https://www.nex3.xyz` (add `http://localhost:3000` only while testing locally). Optional: turn on reCAPTCHA in the template settings; that also needs a reCAPTCHA widget added to the form.
+4. In GitHub (Settings → Secrets and variables → Actions → **Variables**), add `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID` and `EMAILJS_PUBLIC_KEY`. These values are public by design. The deploy workflow passes them to the build and prints a warning if any is missing; without them, the form shows its error message instead of sending.
+5. For local development, put the same values in `.env.local` as `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID` and `REACT_APP_EMAILJS_PUBLIC_KEY`.
+6. Send a test with fictional details and confirm it arrives in nex3info@gmail.com with the full conversation and a working Reply-To.
+
+If sending fails, the browser console shows `[Nex3 chat] Message the team: email not sent.` with a reason (`not-configured`, `rejected` plus EmailJS’s status and message, `network`, `timeout`, or a spam-check code).
 
 ## Local setup
 
@@ -36,10 +53,13 @@ FAQ mode: open “Chat with AI,” ask a service question, refresh, and confirm 
 
 Post-submission mode: submit the main inquiry form and wait for success. Chat opens only after FormSubmit succeeds. Invalid or failed submissions remain in FAQ mode. Test missing company/project fallback, Tab/Shift+Tab, Escape, narrow mobile view, and reduced motion.
 
+Pull requests to `main` run `.github/workflows/ci.yml` (lint, frontend tests, server tests and build).
+
 Automated checks:
 
 ```bash
 npm run test:server
+npm test -- --watchAll=false
 npm run lint
 npm run build
 ```

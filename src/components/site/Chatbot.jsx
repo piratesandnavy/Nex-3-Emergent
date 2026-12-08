@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { Fragment, forwardRef, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -20,7 +20,8 @@ import {
   X,
 } from "lucide-react";
 import Nex3Logo from "@/components/site/Nex3Logo";
-import EscalationForm, { EMPTY_CONTACT_DRAFT } from "@/components/site/EscalationForm";
+import EscalationForm, { CONSENT_TEXT, EMPTY_CONTACT_DRAFT } from "@/components/site/EscalationForm";
+import { EmailDeliveryError, recordSent, sendEscalationEmail, spamCheck } from "@/components/site/emailDelivery";
 import { buildEscalationRecord, createGreeting, createMessage, ensureConversation, toApiMessages } from "@/components/site/chatTranscript";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || process.env.REACT_APP_API_URL || "https://nex-3-api.vercel.app"}/api/chat`;
@@ -142,13 +143,9 @@ const Escalation = forwardRef(function Escalation({ formId, expanded, onToggle }
   );
 });
 
-// Placeholder until EmailJS delivery is configured; the form shows its error state.
-// It receives the record from buildEscalationRecord (contact details + transcript) and
-// must resolve to { accepted: true } only once the email service confirms it accepted
-// the message for delivery. Anything else is treated as a failure.
-const sendContactRequest = async () => {
-  throw new Error("Email delivery is not configured yet.");
-};
+// Hands a consented escalation to EmailJS. Resolves to { accepted: true } only when
+// EmailJS confirms it accepted the email for delivery; anything else is a failure.
+const sendContactRequest = (record) => sendEscalationEmail(record, CONSENT_TEXT);
 
 const canAutoFocus = () =>
   typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
@@ -180,6 +177,7 @@ export default function Chatbot() {
   const [contactDraft, setContactDraft] = useState(EMPTY_CONTACT_DRAFT);
   const [contactStatus, setContactStatus] = useState("idle");
   const escalationTriggers = useRef(new Map());
+  const contactStartedAt = useRef(0);
 
   useEffect(() => { setContactFor(null); }, [mode]);
 
@@ -348,6 +346,7 @@ export default function Chatbot() {
       setContactDraft((draft) => ({ ...draft, message: "", consent: false }));
     }
     if (contactStatus !== "sending") setContactStatus("idle");
+    if (!contactStartedAt.current) contactStartedAt.current = Date.now();
     if (!contactDraft.email && submission?.email) {
       setContactDraft((draft) => ({ ...draft, email: draft.email || submission.email }));
     }
@@ -378,16 +377,26 @@ export default function Chatbot() {
     history.scrollTo({ top: history.scrollTop + delta, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const submitContact = async (details) => {
+  const submitContact = async ({ honeypot, ...details }) => {
     if (contactStatus === "sending") return;
     setContactStatus("sending");
     try {
+      const blocked = spamCheck({ honeypot, startedAt: contactStartedAt.current });
+      if (blocked) throw new EmailDeliveryError(blocked);
       // Built only now, after the visitor ticked consent and pressed Send.
       const record = buildEscalationRecord({ messages, contact: details });
       const result = await sendContactRequest(record);
-      if (result?.accepted !== true) throw new Error("Delivery was not confirmed.");
+      if (result?.accepted !== true) throw new EmailDeliveryError("unconfirmed");
+      recordSent();
+      contactStartedAt.current = 0;
       setContactStatus("sent");
-    } catch {
+    } catch (sendError) {
+      // Diagnostic only: a reason code and EmailJS's own error text, never visitor details.
+      console.warn("[Nex3 chat] Message the team: email not sent.", {
+        reason: sendError?.code || "unexpected",
+        ...(sendError?.status ? { status: sendError.status } : {}),
+        ...(sendError?.detail ? { detail: sendError.detail } : {}),
+      });
       setContactStatus("error");
     }
   };
@@ -471,7 +480,8 @@ export default function Chatbot() {
                     </div>
                   )
                 ) : (
-                  <div key={`${message.role}-${index}`} className={message.cta || message.escalate ? `nex3-chat-reply${contactFor === index ? " has-contact-form" : ""}` : undefined}>
+                  <Fragment key={`${message.role}-${index}`}>
+                  <div className={message.cta || message.escalate ? "nex3-chat-reply" : undefined}>
                     <div className={`nex3-chat-message ${message.role}`}>{message.content}</div>
                     {message.cta && (
                       <a
@@ -487,30 +497,32 @@ export default function Chatbot() {
                       </a>
                     )}
                     {message.escalate && (
-                      <>
-                        <Escalation
-                          ref={(node) => { if (node) escalationTriggers.current.set(index, node); else escalationTriggers.current.delete(index); }}
-                          formId={`nex3-contact-${index}`}
-                          expanded={contactFor === index}
-                          onToggle={() => toggleContact(index)}
-                        />
-                        <AnimatePresence initial={false}>
-                          {contactFor === index && (
-                            <EscalationForm
-                              key="contact-form"
-                              id={`nex3-contact-${index}`}
-                              values={contactDraft}
-                              onChange={setContactDraft}
-                              status={contactStatus}
-                              onSubmit={submitContact}
-                              onClose={closeContact}
-                              onReveal={revealContact}
-                            />
-                          )}
-                        </AnimatePresence>
-                      </>
+                      <Escalation
+                        ref={(node) => { if (node) escalationTriggers.current.set(index, node); else escalationTriggers.current.delete(index); }}
+                        formId={`nex3-contact-${index}`}
+                        expanded={contactFor === index}
+                        onToggle={() => toggleContact(index)}
+                      />
                     )}
                   </div>
+                  {/* Rendered after the reply (not inside it) so opening the form never reflows the original message or escalation card. */}
+                  {message.escalate && (
+                    <AnimatePresence initial={false}>
+                      {contactFor === index && (
+                        <EscalationForm
+                          key="contact-form"
+                          id={`nex3-contact-${index}`}
+                          values={contactDraft}
+                          onChange={setContactDraft}
+                          status={contactStatus}
+                          onSubmit={submitContact}
+                          onClose={closeContact}
+                          onReveal={revealContact}
+                        />
+                      )}
+                    </AnimatePresence>
+                  )}
+                  </Fragment>
                 ))}
                 {loading && <div className="nex3-chat-message assistant nex3-chat-typing" aria-label="Assistant is typing"><i /><i /><i /></div>}
                 {error && <div className="nex3-chat-error" role="alert">{error}</div>}

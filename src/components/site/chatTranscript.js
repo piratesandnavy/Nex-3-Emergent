@@ -4,8 +4,8 @@
 
 export const VISITOR_LABEL = "Visitor";
 export const ASSISTANT_LABEL = "Nex3 AI Assistant";
-// Keeps the email payload well under EmailJS's per-request size limit.
-export const MAX_TRANSCRIPT_CHARS = 40000;
+// Keeps the whole EmailJS request well under its ~50 KB template-parameter limit.
+export const MAX_TRANSCRIPT_CHARS = 30000;
 const MAX_ENTRY_CHARS = 4000;
 const ID_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 

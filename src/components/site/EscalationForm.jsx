@@ -96,6 +96,7 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
+  const [trap, setTrap] = useState("");
 
   const fieldId = (name) => `${uid}-${name}`;
   const country = COUNTRY_CODES.find(({ iso }) => iso === values.countryIso) || COUNTRY_CODES[0];
@@ -143,6 +144,7 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
       phone: values.phone.trim(),
       message: values.message.trim(),
       consent: true,
+      honeypot: trap,
     });
   };
 
@@ -236,6 +238,11 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
                 <span>{CONSENT_TEXT} <span aria-hidden="true">*</span></span>
               </label>
               {errorText("consent")}
+            </div>
+
+            <div className="nex3-escalation-trap" aria-hidden="true">
+              <label htmlFor={fieldId("hp")}>Leave this field empty</label>
+              <input id={fieldId("hp")} name="hp_website" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
             </div>
 
             {status === "error" && (

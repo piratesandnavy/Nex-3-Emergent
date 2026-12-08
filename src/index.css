@@ -175,9 +175,8 @@ code { font-family: 'Azeret Mono', monospace; }
 .nex3-chat-escalate-actions > :first-child { border-color: var(--c-ink); background: var(--c-ink); color: #fff; }
 .nex3-chat-escalate-actions > :first-child:hover { background: #2a2a2d; }
 /* ---- Inline "Message the team" contact form ---- */
-.nex3-chat-reply.has-contact-form { width: min(42rem, 100%); max-width: 100%; }
-.nex3-escalation-region { overflow: hidden; }
-.nex3-escalation-card { margin-top: .75rem; padding: 1.25rem 1.35rem 1.35rem; border: 1px solid var(--c-line); border-radius: .9rem; background: #fff; }
+.nex3-escalation-region { max-width: 42rem; overflow: hidden; }
+.nex3-escalation-card { margin: 0 0 1rem; padding: 1.25rem 1.35rem 1.35rem; border: 1px solid var(--c-line); border-radius: .9rem; background: #fff; }
 .nex3-escalation-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .nex3-escalation-head h3 { color: var(--c-ink); font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
 .nex3-escalation-head p { margin-top: .3rem; color: var(--c-muted); font-size: .95rem; line-height: 1.5; }
@@ -215,6 +214,7 @@ code { font-family: 'Azeret Mono', monospace; }
 .nex3-escalation-submit:hover:not(:disabled) { background: #2a2a2d; }
 .nex3-escalation-secondary { border: 1px solid var(--c-line); background: #fff; color: var(--c-text); }
 .nex3-escalation-secondary:hover { border-color: #b8b8bd; }
+.nex3-escalation-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .nex3-escalation-success { display: grid; gap: 1rem; justify-items: start; }
 .nex3-escalation-success:focus { outline: none; }
 .nex3-escalation-success p { color: var(--c-text); font-size: .98rem; line-height: 1.55; }
@@ -238,7 +238,7 @@ code { font-family: 'Azeret Mono', monospace; }
   .nex3-chat-topic-grid button > svg:first-child { width: 1.5rem; height: 1.5rem; }
   .nex3-chat-message { max-width: 90%; font-size: .95rem; }
   .nex3-chat-reply { max-width: 90%; }
-  .nex3-chat-reply.has-contact-form { width: 100%; max-width: 100%; }
+  .nex3-escalation-region { max-width: none; }
   .nex3-escalation-card { padding: 1rem; }
   .nex3-escalation-form { grid-template-columns: 1fr; gap: .85rem; }
   .nex3-escalation-phone { grid-template-columns: 6.5rem minmax(0,1fr); }

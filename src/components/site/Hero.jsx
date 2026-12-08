@@ -1,7 +1,11 @@
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, Play } from "lucide-react";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import VideoModal from "@/components/site/VideoModal";
+
+const WALKTHROUGH_SRC = `${process.env.PUBLIC_URL}/videos/nex3-walkthrough.mp4`;
+const WALKTHROUGH_POSTER = `${process.env.PUBLIC_URL}/videos/nex3-walkthrough-poster.jpg`;
 
 const scrollTo = (id) => {
   const el = document.querySelector(id);
@@ -29,6 +33,8 @@ function Line({ children, delay }) {
 
 export default function Hero() {
   const ref = useRef(null);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const closeVideo = useCallback(() => setVideoOpen(false), []);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -63,17 +69,42 @@ export default function Hero() {
           style={{ y: logoY, scale: logoScale, opacity: logoOpacity }}
           className="w-full"
         >
-          <Nex3Logo
-            className="mx-auto h-auto w-[86%] max-w-[900px]"
-            delay={0.35}
-            testId="hero-logo"
-          />
+          <button
+            type="button"
+            data-testid="hero-logo-play"
+            onClick={() => setVideoOpen(true)}
+            aria-label="Play the NEX3 website walkthrough video"
+            className="group relative mx-auto block w-[86%] max-w-[900px] cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--acid)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--ink)]"
+          >
+            <Nex3Logo
+              className="h-auto w-full transition-opacity duration-300 group-hover:opacity-80"
+              delay={0.35}
+              testId="hero-logo"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 scale-75 place-items-center rounded-full bg-[var(--acid)] text-[var(--ink)] opacity-0 shadow-xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 sm:h-20 sm:w-20"
+            >
+              <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
+            </span>
+          </button>
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.9, delay: 1.35, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto mt-6 h-px w-[86%] max-w-[900px] origin-left bg-[var(--line)]"
           />
+          <motion.button
+            type="button"
+            data-testid="hero-watch-video"
+            onClick={() => setVideoOpen(true)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.6 }}
+            className="mx-auto mt-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-[var(--muted)] transition-colors duration-300 hover:text-[var(--acid)]"
+          >
+            <Play className="h-3 w-3 fill-current" /> Watch the walkthrough · 2:30
+          </motion.button>
         </motion.div>
       </div>
 
@@ -136,6 +167,14 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
+
+      <VideoModal
+        open={videoOpen}
+        onClose={closeVideo}
+        src={WALKTHROUGH_SRC}
+        poster={WALKTHROUGH_POSTER}
+        title="NEX3 website walkthrough"
+      />
     </section>
   );
 }

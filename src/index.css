@@ -214,6 +214,7 @@ code { font-family: 'Azeret Mono', monospace; }
 .nex3-escalation-secondary { border: 1px solid var(--c-line); background: #fff; color: var(--c-text); }
 .nex3-escalation-secondary:hover { border-color: #b8b8bd; }
 .nex3-escalation-success { display: grid; gap: 1rem; justify-items: start; }
+.nex3-escalation-success:focus { outline: none; }
 .nex3-escalation-success p { color: var(--c-text); font-size: .98rem; line-height: 1.55; }
 .nex3-chat input:focus-visible[type="checkbox"], .nex3-chat textarea:focus-visible { outline: 2px solid #0B0B0C; outline-offset: 2px; }
 .nex3-chat button:focus-visible, .nex3-chat a:focus-visible { outline: 2px solid #0B0B0C; outline-offset: 2px; }

@@ -79,6 +79,11 @@ export function validateContact(values) {
   return errors;
 }
 
+export function successMessage(fullName = "") {
+  const first = fullName.trim().split(/\s+/)[0];
+  return `Thank you${first ? `, ${first}` : ""}! Your message has been sent to the Nex3 team. A member of our team will be in touch shortly.`;
+}
+
 const canAutoFocus = () =>
   typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
 
@@ -87,6 +92,7 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
   const uid = useId();
   const formRef = useRef(null);
   const regionRef = useRef(null);
+  const successRef = useRef(null);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
@@ -97,7 +103,11 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
   const sent = status === "sent";
 
   useEffect(() => {
-    if (sent) return;
+    // The submit button disappears on success, so move focus to the confirmation.
+    if (sent) {
+      successRef.current?.focus({ preventScroll: true });
+      return;
+    }
     if (canAutoFocus()) formRef.current?.elements?.fullName?.focus({ preventScroll: true });
   }, [sent]);
 
@@ -170,8 +180,8 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
         </div>
 
         {sent ? (
-          <div className="nex3-escalation-success" role="status">
-            <p>Thanks{values.fullName.trim() ? `, ${values.fullName.trim().split(/\s+/)[0]}` : ""}! Your details and this conversation have been sent to the Nex3 team. We’ll get back to you within 1–2 business days.</p>
+          <div ref={successRef} className="nex3-escalation-success" role="status" tabIndex={-1}>
+            <p>{successMessage(values.fullName)}</p>
             <button type="button" className="nex3-escalation-secondary" onClick={onClose}>Close</button>
           </div>
         ) : (
@@ -230,7 +240,8 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
 
             {status === "error" && (
               <p className="nex3-escalation-alert is-wide" role="alert">
-                We couldn’t send your message just now. Please try again, or email us at <a href="mailto:nex3info@gmail.com">nex3info@gmail.com</a>.
+                {"We couldn't send your message right now. Please try again or email us directly at "}
+                <a href="mailto:nex3info@gmail.com">nex3info@gmail.com</a>.
               </p>
             )}
 

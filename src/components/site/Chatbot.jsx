@@ -143,7 +143,9 @@ const Escalation = forwardRef(function Escalation({ formId, expanded, onToggle }
 });
 
 // Placeholder until EmailJS delivery is configured; the form shows its error state.
-// It receives the record from buildEscalationRecord (contact details + transcript).
+// It receives the record from buildEscalationRecord (contact details + transcript) and
+// must resolve to { accepted: true } only once the email service confirms it accepted
+// the message for delivery. Anything else is treated as a failure.
 const sendContactRequest = async () => {
   throw new Error("Email delivery is not configured yet.");
 };
@@ -382,7 +384,8 @@ export default function Chatbot() {
     try {
       // Built only now, after the visitor ticked consent and pressed Send.
       const record = buildEscalationRecord({ messages, contact: details });
-      await sendContactRequest(record);
+      const result = await sendContactRequest(record);
+      if (result?.accepted !== true) throw new Error("Delivery was not confirmed.");
       setContactStatus("sent");
     } catch {
       setContactStatus("error");

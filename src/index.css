@@ -209,7 +209,9 @@ code { font-family: 'Azeret Mono', monospace; }
 .nex3-escalation-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .15rem; }
 .nex3-escalation-required { color: var(--c-muted); font-size: .82rem; }
 .nex3-escalation-submit, .nex3-escalation-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem 1.3rem; border-radius: .65rem; font-size: .95rem; font-weight: 500; transition: background .18s ease, border-color .18s ease; }
-.nex3-escalation-submit { border: 1px solid var(--c-ink); background: var(--c-ink); color: #fff; }
+.nex3-escalation-submit { border: 1px solid var(--c-ink); background: var(--c-ink); color: #fff; min-width: 9.5rem; gap: .55rem; }
+.nex3-escalation-submit:disabled { opacity: 1; cursor: progress; background: #2a2a2d; }
+.nex3-escalation-spinner { flex: none; width: 1rem; height: 1rem; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: nex3-spin .75s linear infinite; }
 .nex3-escalation-submit:hover:not(:disabled) { background: #2a2a2d; }
 .nex3-escalation-secondary { border: 1px solid var(--c-line); background: #fff; color: var(--c-text); }
 .nex3-escalation-secondary:hover { border-color: #b8b8bd; }
@@ -252,9 +254,10 @@ code { font-family: 'Azeret Mono', monospace; }
   .nex3-chat-launcher { padding: .8rem; }
   .nex3-chat-launcher > span:not(.nex3-chat-live) { display: none; }
 }
+@keyframes nex3-spin { to { transform: rotate(360deg); } }
 @keyframes nex3-message-in { from { opacity: 0; transform: translateY(.35rem); } }
 @keyframes nex3-dot { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-.15rem); } }
-@media (prefers-reduced-motion: reduce) { .nex3-chat-message, .nex3-chat-cta, .nex3-chat-escalate, .nex3-chat-typing i { animation: none; } .nex3-chat-cta svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nex3-chat-message, .nex3-chat-cta, .nex3-chat-escalate, .nex3-chat-typing i { animation: none; } .nex3-chat-cta svg { transition: none; } .nex3-escalation-spinner { animation-duration: 1.6s; } }
 
 @layer base {
   :root {

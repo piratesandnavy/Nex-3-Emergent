@@ -247,7 +247,10 @@ export default function EscalationForm({ id, values, onChange, status, onSubmit,
 
             <div className="nex3-escalation-actions is-wide">
               <p className="nex3-escalation-required"><span aria-hidden="true">*</span> Required</p>
-              <button type="submit" className="nex3-escalation-submit" disabled={sending}>{sending ? "Sending…" : "Send Message"}</button>
+              <button type="submit" className="nex3-escalation-submit" disabled={sending}>
+                {sending ? <><span className="nex3-escalation-spinner" aria-hidden="true" />Sending…</> : "Send Message"}
+              </button>
+              <span className="sr-only" role="status">{sending ? "Sending your message to the Nex3 team…" : ""}</span>
             </div>
           </form>
         )}

@@ -11,7 +11,7 @@ const ID_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 function randomToken(length) {
   const bytes = new Uint8Array(length);
-  const cryptoApi = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+  const cryptoApi = typeof window !== "undefined" ? window.crypto : undefined;
   if (cryptoApi?.getRandomValues) cryptoApi.getRandomValues(bytes);
   else for (let i = 0; i < length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
   return Array.from(bytes, (byte) => ID_ALPHABET[byte % ID_ALPHABET.length]).join("");

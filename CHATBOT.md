@@ -13,6 +13,7 @@ Chat messages and the minimum submission context (first name, email, and company
 - `api/chat.js`: serverless adapter matching the existing API pattern.
 - `src/index.css`: native Nex3 styling, focus states, responsive behavior, and reduced motion.
 - `src/components/site/EscalationForm.jsx`: inline “Connect with our team” form opened by “Message the team” in the “Escalate to human” block. It stays inside the chat window, keeps its draft when collapsed, validates name, email, optional phone (with country code) and message, and requires consent before sending. Email delivery (EmailJS) is not connected yet; until it is, sending shows the error state with the team email address.
+- `src/components/site/chatTranscript.js`: gives every chat message an id and timestamp and every conversation an id (`N3-YYYYMMDD-XXXXXXXX`, reset by “New Chat”). When the visitor consents and submits the form, it builds the transcript from the conversation they can see: chronological, labelled “Visitor” / “Nex3 AI Assistant”, de-duplicated, and limited to message text (no prompts, keys, internal ids or UI flags). The record also includes conversation start time, submission time, visitor time zone, source page (no query string or fragment) and the visitor’s additional message. Long chats keep the opening and latest messages within a 40,000-character limit. The chat API still receives only `role` and `content`.
 
 Career submissions and the `/audit` free-tool form do not activate post-submission chat.
 

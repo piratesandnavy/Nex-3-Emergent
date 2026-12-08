@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Nex3Logo from "@/components/site/Nex3Logo";
 import EscalationForm, { EMPTY_CONTACT_DRAFT } from "@/components/site/EscalationForm";
+import { buildEscalationRecord, createGreeting, createMessage, ensureConversation, toApiMessages } from "@/components/site/chatTranscript";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || process.env.REACT_APP_API_URL || "https://nex-3-api.vercel.app"}/api/chat`;
 const FAQ_STORAGE_KEY = "nex3-faq-chat-v4";
@@ -115,6 +116,9 @@ const loadStored = (key, fallback) => {
   return fallback;
 };
 
+// Restores this browser tab's conversation, or starts a new one with its own id.
+const loadThread = (key, greeting) => ensureConversation(loadStored(key, null) ?? [createGreeting(greeting)]);
+
 const firstName = (name) => name.trim().split(/\s+/)[0] || "";
 
 function confirmationMessage({ name = "", company = "" }) {
@@ -139,6 +143,7 @@ const Escalation = forwardRef(function Escalation({ formId, expanded, onToggle }
 });
 
 // Placeholder until EmailJS delivery is configured; the form shows its error state.
+// It receives the record from buildEscalationRecord (contact details + transcript).
 const sendContactRequest = async () => {
   throw new Error("Email delivery is not configured yet.");
 };
@@ -153,7 +158,7 @@ export default function Chatbot() {
     initial.current = {
       mode: "faq",
       submission: storedSubmission,
-      messages: loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]),
+      messages: loadThread(FAQ_STORAGE_KEY, FAQ_GREETING),
     };
   }
   const [mode, setMode] = useState(initial.current.mode);
@@ -188,7 +193,7 @@ export default function Chatbot() {
         email: (detail?.email || "").trim(),
         company: (detail?.company || "").trim(),
       };
-      const postGreeting = { role: "assistant", content: confirmationMessage(detail || {}) };
+      const postGreeting = createGreeting(confirmationMessage(detail || {}));
       sessionStorage.setItem(POST_STORAGE_KEY, JSON.stringify([postGreeting]));
       sessionStorage.setItem(SUBMISSION_STORAGE_KEY, JSON.stringify(nextSubmission));
       setSubmission(nextSubmission);
@@ -205,7 +210,7 @@ export default function Chatbot() {
   useEffect(() => {
     const handleOpen = () => {
       setMode("faq");
-      setMessages(loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]));
+      setMessages(loadThread(FAQ_STORAGE_KEY, FAQ_GREETING));
       setError("");
       setActiveNav("assistant");
       setOpen(true);
@@ -256,10 +261,10 @@ export default function Chatbot() {
     requestRef.current?.abort();
     setError("");
     setActiveNav(item.label);
-    setMessages((current) => [...current, { role: "user", content: item.label }]);
+    setMessages((current) => [...current, createMessage("user", item.label)]);
     setLoading(true);
     window.setTimeout(() => {
-      setMessages((current) => [...current, { role: "assistant", content: item.answer, cta: item.cta || null }]);
+      setMessages((current) => [...current, createMessage("assistant", item.answer, { cta: item.cta || null })]);
       setLoading(false);
     }, 550);
   };
@@ -269,7 +274,7 @@ export default function Chatbot() {
     if (!text || loading) return;
     setError("");
     setInput("");
-    const userMessage = { role: "user", content: text.slice(0, MAX_MESSAGE_LENGTH) };
+    const userMessage = createMessage("user", text.slice(0, MAX_MESSAGE_LENGTH));
     const nextMessages = [...messages, userMessage];
     setMessages(nextMessages);
     setLoading(true);
@@ -278,7 +283,7 @@ export default function Chatbot() {
       window.setTimeout(() => {
         setMessages((current) => [
           ...current,
-          { role: "assistant", content: topic.answer, cta: topic.cta || null },
+          createMessage("assistant", topic.answer, { cta: topic.cta || null }),
         ]);
         setLoading(false);
       }, 550);
@@ -291,16 +296,16 @@ export default function Chatbot() {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({
-          messages: nextMessages.slice(-10),
+          messages: toApiMessages(nextMessages.slice(-10)),
           submissionContext: mode === "post" ? submission : null,
         }),
         signal: controller.signal,
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || typeof body.reply !== "string") throw new Error(body.error || "Assistant unavailable");
-      setMessages((current) => [...current, { role: "assistant", content: body.reply, escalate: needsHuman(body.reply) }]);
+      setMessages((current) => [...current, createMessage("assistant", body.reply, { escalate: needsHuman(body.reply) })]);
     } catch (requestError) {
-      if (requestError.name !== "AbortError") setMessages((current) => [...current, { role: "assistant", content: UNANSWERED_MESSAGE, escalate: true }]);
+      if (requestError.name !== "AbortError") setMessages((current) => [...current, createMessage("assistant", UNANSWERED_MESSAGE, { escalate: true })]);
     } finally {
       if (requestRef.current === controller) requestRef.current = null;
       setLoading(false);
@@ -316,7 +321,7 @@ export default function Chatbot() {
 
   const openFaqWindow = () => {
     setMode("faq");
-    setMessages(loadStored(FAQ_STORAGE_KEY, [{ role: "assistant", content: FAQ_GREETING }]));
+    setMessages(loadThread(FAQ_STORAGE_KEY, FAQ_GREETING));
     setError("");
     setActiveNav("assistant");
     setOpen(true);
@@ -328,7 +333,7 @@ export default function Chatbot() {
     setError("");
     if (mode === "faq") {
       setContactFor(null);
-      setMessages([{ role: "assistant", content: FAQ_GREETING }]);
+      setMessages([createGreeting(FAQ_GREETING)]);
     }
   };
 
@@ -375,7 +380,9 @@ export default function Chatbot() {
     if (contactStatus === "sending") return;
     setContactStatus("sending");
     try {
-      await sendContactRequest({ ...details, transcript: messages });
+      // Built only now, after the visitor ticked consent and pressed Send.
+      const record = buildEscalationRecord({ messages, contact: details });
+      await sendContactRequest(record);
       setContactStatus("sent");
     } catch {
       setContactStatus("error");

@@ -36,6 +36,13 @@
 .blog-page .sc-steps svg { width: 100%; height: auto; display: block; }
 .blog-page .sc-steps { padding: 28px; }
 .blog-page .sc-cta { width: min(1160px, 90vw); margin: 0 auto; }
+.blog-page .sc-intro-split { display: grid; grid-template-columns: minmax(0, 650px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.blog-page .sc-intro-figure { margin: 0; }
+.blog-page .sc-intro-figure img { display: block; width: 100%; height: auto; border-radius: 0; }
+@media (max-width: 980px) {
+  .blog-page .sc-intro-split { grid-template-columns: 1fr; gap: 36px; }
+  .blog-page .sc-intro-figure { max-width: 560px; }
+}
 @media (max-width: 760px) {
   .blog-page .sc-tool { padding: 28px 22px 22px; }
   .blog-page .sc-tool__inputs, .blog-page .sc-tool__stats, .blog-page .sc-stat-row { grid-template-columns: 1fr; }

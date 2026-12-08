@@ -116,18 +116,29 @@ export default function SyntheticColleagues() {
         <section id="helpful" className="sc-section">
           <p className="eyebrow">The question</p>
           <h2>Not whether AI matters, but whether it can help without a six-month project</h2>
-          <div className="reading-copy">
-            <p>
-              If you run a small business, you have probably heard that AI will change everything. You may also have
-              noticed that most of the people saying so work for large companies with teams of engineers. You have a
-              payroll to meet, customers to call back, and a list of tasks that never gets shorter. The question is not
-              whether AI matters. It is whether it can help you without a six-month project and a budget you do not have.
-            </p>
-            <p>
-              The good news is that it can, and the change is already reaching ordinary offices. Many of the workers
-              now using AI agents are not in tech companies. They are doing bookkeeping, scheduling, customer follow-up,
-              and research, the same jobs you do.
-            </p>
+          <div className="sc-intro-split">
+            <div className="reading-copy">
+              <p>
+                If you run a small business, you have probably heard that AI will change everything. You may also have
+                noticed that most of the people saying so work for large companies with teams of engineers. You have a
+                payroll to meet, customers to call back, and a list of tasks that never gets shorter. The question is not
+                whether AI matters. It is whether it can help you without a six-month project and a budget you do not have.
+              </p>
+              <p>
+                The good news is that it can, and the change is already reaching ordinary offices. Many of the workers
+                now using AI agents are not in tech companies. They are doing bookkeeping, scheduling, customer follow-up,
+                and research, the same jobs you do.
+              </p>
+            </div>
+            <figure className="sc-intro-figure">
+              <img
+                src="/images/blog/ai-helpful-colleague.webp"
+                alt="A small business owner working at a laptop while AI helpers handle bookkeeping, email, files and scheduling around him"
+                width="1400"
+                height="1050"
+                loading="eager"
+              />
+            </figure>
           </div>
           <div className="sc-stat-row">
             <div className="sc-stat">

@@ -12,6 +12,7 @@ Chat messages and the minimum submission context (first name, email, and company
 - `server/app.js`: validated, rate-limited `POST /api/chat` with bounded history and safe errors.
 - `api/chat.js`: serverless adapter matching the existing API pattern.
 - `src/index.css`: native Nex3 styling, focus states, responsive behavior, and reduced motion.
+- `src/components/site/EscalationForm.jsx`: inline “Connect with our team” form opened by “Message the team” in the “Escalate to human” block. It stays inside the chat window, keeps its draft when collapsed, validates name, email, optional phone (with country code) and message, and requires consent before sending. Email delivery (EmailJS) is not connected yet; until it is, sending shows the error state with the team email address.
 
 Career submissions and the `/audit` free-tool form do not activate post-submission chat.
 

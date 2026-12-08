@@ -44,7 +44,7 @@ export default function VideoModal({ open, onClose, src, poster, title = "Video"
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
       if (window.__lenis) window.__lenis.start();
-      if (videoRef.current) videoRef.current.pause();
+      if (v) v.pause();
       lastFocused.current?.focus?.();
     };
   }, [open, onClose]);

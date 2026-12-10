@@ -339,16 +339,12 @@ export default function Offer() {
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <div className="flex flex-col items-start gap-y-6">
-              <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Our three-session AI workshop, regular price</div>
-                <div className="font-display mt-2 text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--paper)]">
-                  ${show(WORKSHOP_CAD)}
-                </div>
+            <div className="flex flex-col items-start gap-y-2">
+              <div className="font-display text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)] line-through decoration-[3px]" aria-label={`Workshop regular price ${show(WORKSHOP_CAD)}`}>
+                ${show(WORKSHOP_CAD)}
               </div>
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--acid)]">This program, promotion price</div>
-                <div className="mt-2 flex items-center gap-4">
+                <div className="flex items-center gap-4">
                   <div className="font-display text-[3.5rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
                     <AnimatedAmount value={amount} />
                   </div>
@@ -361,7 +357,7 @@ export default function Offer() {
               {TOTAL_SPOTS} spots in total. Offer closes {CLOSE_DATE}.
             </p>
             <p className="mt-6 max-w-xl text-base">
-              The workshop is a one-off set of three sessions. This program gives you a new working agent every month.
+              {"$"}{show(WORKSHOP_CAD)} is the regular price of our three-session AI workshop. This program gives you a new working agent every month.
             </p>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>

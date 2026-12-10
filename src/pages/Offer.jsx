@@ -8,7 +8,15 @@ import ContactCTA from "@/components/site/ContactCTA";
 const BOOKING_URL = "https://cal.com/purmehdi/30min";
 const CLOSE_DATE = "December 31";
 // The price is set and billed in Canadian dollars. USD is a display-only conversion.
-const PRICE_CAD = 599;
+// Early-bird tiers. The price rises when a tier fills. Spots taken come from
+// /spots.json ({"started": N}), which Nex3 updates as each client starts paying.
+const TIERS = [
+  { price: 499, spots: 10 },
+  { price: 599, spots: 10 },
+  { price: 699, spots: 10 },
+];
+const TOTAL_SPOTS = TIERS.reduce((n, t) => n + t.spots, 0);
+const FALLBACK_STARTED = 0;
 // Approximate CAD to USD rate, used only if the live rate cannot be loaded.
 const FALLBACK_RATE = 0.72;
 const RATE_URL = "https://api.frankfurter.dev/v1/latest?base=CAD&symbols=USD";
@@ -131,6 +139,35 @@ function CurrencyToggle({ currency, onToggle, large = false }) {
   );
 }
 
+function useSpotsStarted() {
+  const [started, setStarted] = useState(FALLBACK_STARTED);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/spots.json?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const n = Number(d && d.started);
+        if (!cancelled && Number.isFinite(n) && n >= 0) setStarted(Math.floor(n));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return started;
+}
+
+// Which tier is open, how many spots are left in it, and whether everything is sold.
+function tierState(started) {
+  let before = 0;
+  for (let i = 0; i < TIERS.length; i += 1) {
+    const end = before + TIERS[i].spots;
+    if (started < end) return { index: i, left: end - started, soldOut: false };
+    before = end;
+  }
+  return { index: TIERS.length - 1, left: 0, soldOut: true };
+}
+
 function BookButton({ children = "Reserve a spot", tone = "acid" }) {
   const cls =
     tone === "acid"
@@ -153,12 +190,20 @@ export default function Offer() {
   useLenis();
   const [currency, setCurrency] = useState("CAD");
   const { rate, live } = useCadUsdRate();
-  const amount = currency === "CAD" ? PRICE_CAD : Math.round(PRICE_CAD * rate);
+  const started = useSpotsStarted();
+  const tier = tierState(started);
+  const priceCad = TIERS[tier.index].price;
+  const nextCad = TIERS[tier.index + 1]?.price;
+  const show = (cad) => (currency === "CAD" ? cad : Math.round(cad * rate));
+  const amount = show(priceCad);
+  const spotsLine = tier.soldOut
+    ? `All ${TOTAL_SPOTS} spots are taken. Book a call to join the waiting list.`
+    : `${tier.left} of ${TIERS[tier.index].spots} spots left at this price${nextCad ? `. Next price $${show(nextCad)}.` : "."}`;
   const toggleCurrency = () => setCurrency((c) => (c === "CAD" ? "USD" : "CAD"));
   const rateNote =
     currency === "CAD"
       ? "Billed in Canadian dollars. Click CAD to see US dollars."
-      : `About US$${amount}, at ${live ? "today's" : "an approximate"} rate of 1 CAD = ${rate.toFixed(4)} USD. You are billed $${PRICE_CAD} CAD.`;
+      : `About US$${amount}, at ${live ? "today's" : "an approximate"} rate of 1 CAD = ${rate.toFixed(4)} USD. You are billed $${priceCad} CAD.`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -192,16 +237,17 @@ export default function Offer() {
           and hand you a one-page report on what it saved. Start with the task that annoys you most.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <BookButton />
+          <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
           <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
             <strong className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)] sm:text-7xl">
               <AnimatedAmount value={amount} />
             </strong>
             <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
-            <span>a month, month to month. 15 spots.</span>
+            <span>a month, month to month.</span>
           </div>
         </div>
-        <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+        <p className="mt-4 text-sm text-[var(--paper)]">{spotsLine}</p>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
           Start with a free 30-minute call. Pay only if you decide to begin
         </p>
       </section>
@@ -283,12 +329,31 @@ export default function Offer() {
             </div>
             <p className="mt-5 text-xl">per month, month to month. One agent every month, stop any month.</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              15 spots only. Offer closes {CLOSE_DATE}.
+              {TOTAL_SPOTS} spots in three price steps. Offer closes {CLOSE_DATE}.
             </p>
+            <ol className="mt-6 grid max-w-xl grid-cols-3 gap-3" aria-label="Price steps">
+              {TIERS.map((t, i) => {
+                const full = i < tier.index || (tier.soldOut && i === tier.index);
+                const open = !tier.soldOut && i === tier.index;
+                return (
+                  <li
+                    key={t.price}
+                    className={`border p-3 ${open ? "border-[var(--acid)] bg-[var(--ink-3)]" : "border-[var(--line)]"} ${full ? "opacity-60" : ""}`}
+                  >
+                    <div className={`font-display text-2xl tracking-tight ${full ? "line-through" : ""} ${open ? "text-[var(--acid)]" : ""}`}>
+                      ${show(t.price)}
+                    </div>
+                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                      {full ? "Sold out" : open ? `${tier.left} left` : `${t.spots} spots`}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>
           <div>
-            <BookButton />
+            <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
             <p className="mt-4 text-sm text-[var(--muted)]">Booking opens a free 30-minute call with the Nex3 team. If it is a fit, you start the monthly plan after the call. Nothing to pay before it.</p>
           </div>
         </div>

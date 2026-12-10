@@ -167,7 +167,7 @@ function spotState(started) {
   return { left, soldOut: left === 0 };
 }
 
-function BookButton({ children = "Reserve a spot", tone = "acid" }) {
+function BookButton({ children = "Book a free 30-minute call", tone = "acid" }) {
   const cls =
     tone === "acid"
       ? "bg-[var(--acid)] text-[var(--ink)] hover:bg-[var(--paper)]"
@@ -235,7 +235,7 @@ export default function Offer() {
           and hand you a one-page report on what it saved. Start with the task that annoys you most.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
+          <BookButton>{tier.soldOut ? "Join the waiting list" : "Book a free 30-minute call"}</BookButton>
           <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
             <strong className="font-display text-[3.5rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
               <AnimatedAmount value={amount} />
@@ -365,7 +365,7 @@ export default function Offer() {
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>
           <div>
-            <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
+            <BookButton>{tier.soldOut ? "Join the waiting list" : "Book a free 30-minute call"}</BookButton>
             <p className="mt-4 text-sm text-[var(--muted)]">Booking opens a free 30-minute call with the Nex3 team. If it is a fit, you start the monthly plan after the call. Nothing to pay before it.</p>
           </div>
         </div>

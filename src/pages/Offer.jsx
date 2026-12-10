@@ -20,6 +20,7 @@ const TAKEAWAYS = [
   ["Proof, not promises.", "A one-page report with accuracy and hours saved, so you decide with facts whether to keep going."],
   ["A plan for what comes next.", "Month two starts with a chosen next task, not a blank page."],
 ];
+const REFERRAL_OFF_CAD = 70; // referral discount, per person, per month, for 3 months
 const WORKSHOP_CAD = 999; // the three-session AI workshop, shown only as a reference point
 const FALLBACK_STARTED = 0;
 // Approximate CAD to USD rate, used only if the live rate cannot be loaded.
@@ -377,10 +378,10 @@ export default function Offer() {
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--acid)]">Referral</div>
             <h2 className="font-display mt-5 max-w-3xl text-3xl leading-[1.05] tracking-tight sm:text-5xl">
-              Bring a friend. You both save 10%.
+              Bring a friend. You both save $70 a month.
             </h2>
             <p className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${BODY}`}>
-              When someone you refer becomes a paying client, you both get 10% off your next 3 monthly payments. Sign up
+              When someone you refer becomes a paying client, you both get $70 CAD off your next 3 monthly payments. Sign up
               together and you both start at the lower price. Refer them later and your discount starts after their first
               payment.
             </p>
@@ -388,13 +389,16 @@ export default function Offer() {
               Your friend mentions your name when they book. One referral discount at a time per person, and it does not
               combine with other offers.
             </p>
+            <div className="mt-8">
+              <BookButton>{tier.soldOut ? "Join the waiting list" : "Book a free 30-minute call"}</BookButton>
+            </div>
           </div>
           <div className="border hairline bg-[var(--ink)] p-8">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">For each of you</div>
             <div className="font-display mt-4 text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
-              <AnimatedAmount value={show(Math.round(PRICE_CAD * 0.9))} />
+              <AnimatedAmount value={show(REFERRAL_OFF_CAD)} /> off
             </div>
-            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={show(PRICE_CAD)} />. Shown in {currency}.</p>
+            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months. The discount is ${REFERRAL_OFF_CAD} CAD a month. Shown in {currency}.</p>
           </div>
         </div>
       </section>

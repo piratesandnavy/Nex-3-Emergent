@@ -177,7 +177,7 @@ export default function Offer() {
           transition={{ duration: 0.7 }}
           className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--acid)]"
         >
-          AI agent program · Offer closes {CLOSE_DATE}
+          Build your first AI agent program · Offer closes {CLOSE_DATE}
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}

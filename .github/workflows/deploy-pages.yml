@@ -50,12 +50,13 @@ jobs:
       - name: Add route entry points and single-page app fallback
         run: |
           cp build/index.html build/404.html
-          mkdir -p build/team build/studio build/testimonials build/audit build/blog
+          mkdir -p build/team build/studio build/testimonials build/audit build/blog build/agent-program
           cp build/index.html build/team/index.html
           cp build/index.html build/studio/index.html
           cp build/index.html build/testimonials/index.html
           cp build/index.html build/audit/index.html
           cp build/index.html build/blog/index.html
+          cp build/index.html build/agent-program/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

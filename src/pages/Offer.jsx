@@ -200,7 +200,7 @@ export default function Offer() {
           </div>
         </div>
         <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
-          Reserving starts with a free 30-minute call
+          Start with a free 30-minute call. Pay only if you decide to begin
         </p>
       </section>
 
@@ -287,13 +287,41 @@ export default function Offer() {
           </div>
           <div>
             <BookButton />
-            <p className="mt-4 text-sm text-[var(--muted)]">Booking opens a free 30-minute call with the Nex3 team.</p>
+            <p className="mt-4 text-sm text-[var(--muted)]">Booking opens a free 30-minute call with the Nex3 team. If it is a fit, you start the monthly plan after the call. Nothing to pay before it.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Referral */}
+      <section className="border-y hairline bg-[var(--ink-2)]">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-20 sm:px-10 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--acid)]">Referral</div>
+            <h2 className="font-display mt-5 max-w-3xl text-3xl leading-[1.05] tracking-tight sm:text-5xl">
+              Bring a friend. You both save 10%.
+            </h2>
+            <p className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${BODY}`}>
+              When someone you refer becomes a paying client, you both get 10% off your next 3 monthly payments. Sign up
+              together and you both start at the lower price. Refer them later and your discount starts after their first
+              payment.
+            </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+              Your friend mentions your name when they book. One referral discount at a time per person, and it does not
+              combine with other offers.
+            </p>
+          </div>
+          <div className="border hairline bg-[var(--ink)] p-8">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">For each of you</div>
+            <div className="font-display mt-4 text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
+              <AnimatedAmount value={Math.round(amount * 0.9)} />
+            </div>
+            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={amount} />. Shown in {currency}.</p>
           </div>
         </div>
       </section>
 
       {/* Fine print */}
-      <section className="mx-auto max-w-[1400px] px-5 pb-24 sm:px-10">
+      <section className="mx-auto max-w-[1400px] px-5 pb-24 pt-16 sm:px-10">
         <div className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--muted)]">
           The fine print, in plain words
         </div>

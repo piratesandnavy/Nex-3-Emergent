@@ -89,7 +89,7 @@ const TOPICS = [
     label: "What is the $599 AI agent program?",
     Icon: Bot,
     answer:
-      "It is a monthly program that puts one working AI agent into your business each month, starting with the task that costs you the most time. Each month has a 30-minute scoping call, a 45-minute working session where you watch the agent get built, and a 30-minute review with a one-page report on what it did. You pick from four starting agents: lead follow-up, inbox triage, weekly reporting and intake forms. It is $599 CAD a month, month to month, with 15 spots, and the offer closes December 31. AI subscriptions and usage fees are paid by you directly to the providers.",
+      "It is a monthly program that puts one working AI agent into your business each month, starting with the task that costs you the most time. It starts with a free 30-minute call, and you only pay if you decide to begin. Each month then has a 30-minute scoping call, a 45-minute working session where you watch the agent get built, and a 30-minute review with a one-page report on what it did. You pick from four starting agents: lead follow-up, inbox triage, weekly reporting and intake forms. It is $599 CAD a month, month to month, with 15 spots, and the offer closes December 31. Refer a friend and you both get 10% off your next 3 monthly payments. AI subscriptions and usage fees are paid by you directly to the providers.",
     cta: { label: "See the offer", href: "/agent-program" },
   },
   {

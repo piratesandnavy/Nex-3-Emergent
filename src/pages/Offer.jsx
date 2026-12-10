@@ -1,16 +1,19 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeftRight, ArrowRight, Check } from "lucide-react";
 import useLenis from "@/hooks/useLenis";
 import Nav from "@/components/site/Nav";
 import ContactCTA from "@/components/site/ContactCTA";
 
 const BOOKING_URL = "https://cal.com/purmehdi/30min";
-// Set these when confirmed. Empty values are simply not shown.
-const CLOSE_DATE = "";
-const CURRENCY = "";
-
-const PRICE = `$599${CURRENCY ? ` ${CURRENCY}` : ""}`;
+const CLOSE_DATE = "December 31";
+// The price is set and billed in Canadian dollars. USD is a display-only conversion.
+const PRICE_CAD = 599;
+// Approximate CAD to USD rate, used only if the live rate cannot be loaded.
+const FALLBACK_RATE = 0.72;
+const RATE_URL = "https://api.frankfurter.dev/v1/latest?base=CAD&symbols=USD";
+const RATE_KEY = "nex3-cad-usd-v1";
+const RATE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const BODY = "text-[#C9C8C2]";
 
 const STEPS = [
@@ -41,6 +44,93 @@ const FINE = [
   ["What we need from you.", "One person who can approve results and reply within 48 hours, and logins to the tools the agent uses within 5 business days of the first call. Unused calls and help requests do not roll over."],
 ];
 
+// Loads today's CAD to USD rate once per browser session, and falls back to an approximate rate.
+function useCadUsdRate() {
+  const [rate, setRate] = useState(FALLBACK_RATE);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(RATE_KEY));
+      if (cached && Date.now() - cached.at < RATE_MAX_AGE_MS) {
+        setRate(cached.rate);
+        setLive(true);
+        return undefined;
+      }
+    } catch {}
+    const controller = new AbortController();
+    fetch(RATE_URL, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("rate unavailable"))))
+      .then((data) => {
+        const value = data?.rates?.USD;
+        if (typeof value !== "number" || value < 0.3 || value > 1.2) return;
+        setRate(value);
+        setLive(true);
+        try {
+          sessionStorage.setItem(RATE_KEY, JSON.stringify({ rate: value, at: Date.now() }));
+        } catch {}
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  return { rate, live };
+}
+
+// Counts smoothly from the previous amount to the new one.
+function AnimatedAmount({ value }) {
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(value);
+  const previous = useRef(value);
+
+  useEffect(() => {
+    const from = previous.current;
+    previous.current = value;
+    if (reduce || from === value) {
+      setShown(value);
+      return undefined;
+    }
+    const controls = animate(from, value, {
+      duration: 0.6,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setShown(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [value, reduce]);
+
+  return <span style={{ fontVariantNumeric: "tabular-nums" }}>${shown}</span>;
+}
+
+function CurrencyToggle({ currency, onToggle, large = false }) {
+  const next = currency === "CAD" ? "USD" : "CAD";
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={`Price shown in ${currency}. Switch to ${next}`}
+      className={`inline-flex min-h-[44px] items-center gap-2 border border-current px-3 font-mono uppercase tracking-[0.18em] text-[var(--paper)] transition-colors duration-300 hover:bg-[var(--paper)] hover:text-[var(--ink)] ${
+        large ? "text-[14px]" : "text-[11px]"
+      }`}
+    >
+      <span className="relative inline-block min-w-[4.2ch] overflow-hidden text-center">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={currency}
+            className="inline-block"
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -10, opacity: 0 }}
+            transition={{ duration: 0.16 }}
+          >
+            {currency}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+    </button>
+  );
+}
+
 function BookButton({ children = "Reserve a spot", tone = "acid" }) {
   const cls =
     tone === "acid"
@@ -61,6 +151,14 @@ function BookButton({ children = "Reserve a spot", tone = "acid" }) {
 
 export default function Offer() {
   useLenis();
+  const [currency, setCurrency] = useState("CAD");
+  const { rate, live } = useCadUsdRate();
+  const amount = currency === "CAD" ? PRICE_CAD : Math.round(PRICE_CAD * rate);
+  const toggleCurrency = () => setCurrency((c) => (c === "CAD" ? "USD" : "CAD"));
+  const rateNote =
+    currency === "CAD"
+      ? "Billed in Canadian dollars. Click CAD to see US dollars."
+      : `About US$${amount}, at ${live ? "today's" : "an approximate"} rate of 1 CAD = ${rate.toFixed(4)} USD. You are billed $${PRICE_CAD} CAD.`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -79,7 +177,7 @@ export default function Offer() {
           transition={{ duration: 0.7 }}
           className="font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--acid)]"
         >
-          AI agent program{CLOSE_DATE ? ` · Offer closes ${CLOSE_DATE}` : " · Year-end offer"}
+          AI agent program · Offer closes {CLOSE_DATE}
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -95,9 +193,11 @@ export default function Offer() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <BookButton />
-          <p className={`text-base ${BODY}`}>
-            <strong className="text-[var(--paper)]">{PRICE} a month</strong>, month to month. 15 spots.
-          </p>
+          <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-base ${BODY}`}>
+            <strong className="text-[var(--paper)]"><AnimatedAmount value={amount} /></strong>
+            <CurrencyToggle currency={currency} onToggle={toggleCurrency} />
+            <span>a month, month to month. 15 spots.</span>
+          </div>
         </div>
         <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
           Reserving starts with a free 30-minute call
@@ -173,13 +273,17 @@ export default function Offer() {
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <div className="font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[var(--acid)] sm:text-8xl">
-              {PRICE}
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
+              <div className="font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[var(--acid)] sm:text-8xl">
+                <AnimatedAmount value={amount} />
+              </div>
+              <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
             </div>
             <p className="mt-5 text-xl">per month, month to month. One agent every month, stop any month.</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              15 spots only.{CLOSE_DATE ? ` Offer closes ${CLOSE_DATE}.` : ""}
+              15 spots only. Offer closes {CLOSE_DATE}.
             </p>
+            <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>
           <div>
             <BookButton />

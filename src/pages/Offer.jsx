@@ -340,7 +340,7 @@ export default function Offer() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex flex-col items-start gap-y-2">
-              <div className="font-display text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)] line-through decoration-[3px]" aria-label={`Workshop regular price ${show(WORKSHOP_CAD)}`}>
+              <div className="font-display text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)] line-through decoration-[3px]" aria-label={`Workshop value ${show(WORKSHOP_CAD)}`}>
                 ${show(WORKSHOP_CAD)}
               </div>
               <div>
@@ -357,7 +357,7 @@ export default function Offer() {
               {TOTAL_SPOTS} spots in total. Offer closes {CLOSE_DATE}.
             </p>
             <p className="mt-6 max-w-xl text-base">
-              {"$"}{show(WORKSHOP_CAD)} is the regular price of our three-session AI workshop. This program gives you a new working agent every month.
+              {"$"}{show(WORKSHOP_CAD)} is the value of our three-session AI workshop. This program gives you a new working agent every month.
             </p>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>

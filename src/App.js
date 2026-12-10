@@ -10,6 +10,7 @@ import Blog from "@/pages/Blog";
 import SyntheticColleagues from "@/pages/SyntheticColleagues";
 import Studio from "@/pages/Studio";
 import TileMile from "@/pages/TileMile";
+import Offer from "@/pages/Offer";
 import Chatbot from "@/components/site/Chatbot";
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
           <Route path="/studio/tilemile" element={<TileMile />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/audit" element={<Audit />} />
+          <Route path="/agent-program" element={<Offer />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/synthetic-colleagues" element={<SyntheticColleagues />} />
         <Route path="/springboard/alumni" element={<SpringboardAlumni />} />

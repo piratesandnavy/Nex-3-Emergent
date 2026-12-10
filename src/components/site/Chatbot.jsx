@@ -32,6 +32,10 @@ const FAQ_GREETING = "Get answers on AI strategy, implementation, and ROI for yo
 const MAX_MESSAGE_LENGTH = 1200;
 const CONTACT_EMAIL = "nex3info@gmail.com";
 const BOOKING_URL = "https://cal.com/purmehdi/30min";
+const PROGRAM_CTA = { label: "See the monthly agent program", href: "/agent-program" };
+// Typed questions about agents, automation, monthly plans or price get a link to the program page.
+const PROGRAM_INTENT = /\b(agents?|automat\w*|subscri\w*|monthly|per month|retainer|price|pricing|cost|how much)\b|\$\s?599/i;
+const wantsProgramLink = (text) => PROGRAM_INTENT.test(text);
 // Replies where the assistant could not answer, or handed the visitor to the team.
 const NEEDS_HUMAN = /nex3info@gmail\.com|proper conversation with the nex3 team|\b(i|we) (do not|don[’']t) (have|know)\b|\bnot sure\b|\b(cannot|can[’']t|unable to) (answer|help|provide|confirm|share)\b|\b(speak|talk) (with|to) (the|a|our) (nex3 )?(team|person|human)\b/i;
 const needsHuman = (text) => NEEDS_HUMAN.test(text);
@@ -72,12 +76,21 @@ const TOPICS = [
     Icon: Bot,
     answer:
       "An AI agent is a software system that can understand a goal, reason through the steps needed, and take useful actions with limited supervision. Nex3 helps teams identify practical agent use cases, design the right workflows, and build systems that fit the way their business actually operates.",
+    cta: PROGRAM_CTA,
   },
   {
     label: "How much does it cost for an organization?",
     Icon: CircleDollarSign,
     answer:
-      "The cost for an organization depends on the scope, complexity, team size, and stage of the work. After a short discovery conversation, Nex3 recommends a focused engagement with clear deliverables, timing, and cost—so your organization knows exactly what it is investing in before work begins.",
+      "The cost for an organization depends on the scope, complexity, team size, and stage of the work. After a short discovery conversation, Nex3 recommends a focused engagement with clear deliverables, timing, and cost—so your organization knows exactly what it is investing in before work begins.\n\nIf you want to start small, there is also a fixed-price monthly AI Agent Program: one working agent built every month, at $599 CAD a month.",
+    cta: PROGRAM_CTA,
+  },
+  {
+    label: "What is the $599 AI agent program?",
+    Icon: Bot,
+    answer:
+      "It is a monthly program that puts one working AI agent into your business each month, starting with the task that costs you the most time. It starts with a free 30-minute call, and you only pay if you decide to begin. Each month then has a 30-minute scoping call, a 45-minute working session where you watch the agent get built, and a 30-minute review with a one-page report on what it did. You pick from four starting agents: lead follow-up, inbox triage, weekly reporting and intake forms. It is $599 CAD a month, month to month, with 15 spots, and the offer closes December 31. Refer a friend and you both get 10% off your next 3 monthly payments. AI subscriptions and usage fees are paid by you directly to the providers.",
+    cta: { label: "See the offer", href: "/agent-program" },
   },
   {
     label: "How to audit your AI budget?",
@@ -303,7 +316,7 @@ export default function Chatbot() {
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || typeof body.reply !== "string") throw new Error(body.error || "Assistant unavailable");
-      setMessages((current) => [...current, createMessage("assistant", body.reply, { escalate: needsHuman(body.reply) })]);
+      setMessages((current) => [...current, createMessage("assistant", body.reply, { escalate: needsHuman(body.reply), cta: !needsHuman(body.reply) && wantsProgramLink(text) ? PROGRAM_CTA : null })]);
     } catch (requestError) {
       if (requestError.name !== "AbortError") setMessages((current) => [...current, createMessage("assistant", UNANSWERED_MESSAGE, { escalate: true })]);
     } finally {

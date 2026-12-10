@@ -237,7 +237,7 @@ export default function Offer() {
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
           <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
-            <strong className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)] sm:text-7xl">
+            <strong className="font-display text-[3.5rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
               <AnimatedAmount value={amount} />
             </strong>
             <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
@@ -339,19 +339,28 @@ export default function Offer() {
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-              <div className="font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[var(--acid)] sm:text-8xl">
-                <AnimatedAmount value={amount} />
+            <div className="flex flex-col items-start gap-y-5">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Workshop value</div>
+                <div className="font-display mt-2 text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)]">
+                  ${show(WORKSHOP_CAD)}
+                </div>
               </div>
-              <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
+              <div>
+                <div className="flex items-center gap-4">
+                  <div className="font-display text-[3.5rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
+                    <AnimatedAmount value={amount} />
+                  </div>
+                  <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
+                </div>
+              </div>
             </div>
             <p className="mt-5 text-xl">per month, month to month. One agent every month, stop any month.</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
               {TOTAL_SPOTS} spots in total. Offer closes {CLOSE_DATE}.
             </p>
             <p className="mt-6 max-w-xl text-base">
-              For comparison, our three-session AI workshop is ${show(WORKSHOP_CAD)}. This program gives you a new working
-              agent every month.
+              {"$"}{show(WORKSHOP_CAD)} is the value of our three-session AI workshop. This program gives you a new working agent every month.
             </p>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>

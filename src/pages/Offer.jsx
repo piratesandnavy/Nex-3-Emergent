@@ -12,6 +12,16 @@ const CLOSE_DATE = "December 31";
 // which Nex3 updates as each client starts paying.
 const PRICE_CAD = 699;
 const TOTAL_SPOTS = 15;
+const HOURLY_CAD = 300; // Nex3 standard consulting rate, used only to value the monthly work
+// What one client receives in a first month, in hours of Nex3 time.
+const VALUE_ROWS = [
+  { label: "Three calls: scoping, working session, review", time: "1 h 45 min", hours: 1.75 },
+  { label: "Building and testing your agent", time: "1 h 30 min", hours: 1.5 },
+  { label: "Watching it in review mode and fixing mistakes", time: "45 min", hours: 0.75 },
+  { label: "Your one-page report on what it did and saved", time: "20 min", hours: 1 / 3 },
+  { label: "Email help between calls, up to 3 requests", time: "30 min", hours: 0.5 },
+];
+const VALUE_HOURS = VALUE_ROWS.reduce((n, r) => n + r.hours, 0);
 const WORKSHOP_CAD = 999; // the three-session AI workshop, shown only as a reference point
 const FALLBACK_STARTED = 0;
 // Approximate CAD to USD rate, used only if the live rate cannot be loaded.
@@ -305,6 +315,38 @@ export default function Offer() {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* Value */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-24">
+        <h2 className="font-display max-w-3xl text-3xl leading-[1.05] tracking-tight sm:text-5xl">
+          What your first month is worth.
+        </h2>
+        <p className={`mt-5 max-w-2xl text-base sm:text-lg ${BODY}`}>
+          The time we spend on you, valued at our standard consulting rate of ${show(HOURLY_CAD)} an hour. Times are our
+          estimates for a first month.
+        </p>
+        <div className="mt-10 max-w-3xl border hairline">
+          {VALUE_ROWS.map((r) => (
+            <div key={r.label} className="flex items-baseline justify-between gap-6 border-b hairline px-5 py-4 last:border-b-0">
+              <div>
+                <div className="text-base">{r.label}</div>
+                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">{r.time}</div>
+              </div>
+              <div className="font-display text-xl tracking-tight">${show(Math.round(r.hours * HOURLY_CAD)).toLocaleString("en-CA")}</div>
+            </div>
+          ))}
+          <div className="flex items-baseline justify-between gap-6 bg-[var(--ink-3)] px-5 py-5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--acid)]">First month, about 4 h 50 min</div>
+            <div className="font-display text-3xl tracking-tight text-[var(--acid)]">
+              ${show(Math.round(VALUE_HOURS * HOURLY_CAD)).toLocaleString("en-CA")}
+            </div>
+          </div>
+        </div>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+          Later months need less setup, about ${show(990).toLocaleString("en-CA")} of time at the same rate. The agent
+          you build keeps working after the month ends, and your one-page report shows the hours it saved you.
+        </p>
       </section>
 
       {/* Price */}

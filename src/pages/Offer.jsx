@@ -339,7 +339,7 @@ export default function Offer() {
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+            <div className="flex flex-col items-start gap-y-6">
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Our three-session AI workshop, regular price</div>
                 <div className="font-display mt-2 text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--paper)]">

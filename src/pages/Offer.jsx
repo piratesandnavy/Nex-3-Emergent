@@ -8,14 +8,14 @@ import ContactCTA from "@/components/site/ContactCTA";
 const BOOKING_URL = "https://cal.com/purmehdi/30min";
 const CLOSE_DATE = "December 31";
 // The price is set and billed in Canadian dollars. USD is a display-only conversion.
-// Early-bird tiers. The price rises when a tier fills. Spots taken come from
+// One standard price, plus a founding-member rate for the first clients.
+// Founding members keep their rate for FOUNDING_MONTHS. Spots taken come from
 // /spots.json ({"started": N}), which Nex3 updates as each client starts paying.
-const TIERS = [
-  { price: 499, spots: 10 },
-  { price: 599, spots: 10 },
-  { price: 699, spots: 10 },
-];
-const TOTAL_SPOTS = TIERS.reduce((n, t) => n + t.spots, 0);
+const STANDARD_CAD = 699;
+const FOUNDING_CAD = 599;
+const FOUNDING_SPOTS = 10;
+const FOUNDING_MONTHS = 12;
+const TOTAL_SPOTS = 15;
 const FALLBACK_STARTED = 0;
 // Approximate CAD to USD rate, used only if the live rate cannot be loaded.
 const FALLBACK_RATE = 0.72;
@@ -157,15 +157,11 @@ function useSpotsStarted() {
   return started;
 }
 
-// Which tier is open, how many spots are left in it, and whether everything is sold.
-function tierState(started) {
-  let before = 0;
-  for (let i = 0; i < TIERS.length; i += 1) {
-    const end = before + TIERS[i].spots;
-    if (started < end) return { index: i, left: end - started, soldOut: false };
-    before = end;
-  }
-  return { index: TIERS.length - 1, left: 0, soldOut: true };
+// Founding spots first, then standard-price spots, then sold out.
+function spotState(started) {
+  if (started < FOUNDING_SPOTS) return { phase: "founding", left: FOUNDING_SPOTS - started, soldOut: false };
+  if (started < TOTAL_SPOTS) return { phase: "standard", left: TOTAL_SPOTS - started, soldOut: false };
+  return { phase: "standard", left: 0, soldOut: true };
 }
 
 function BookButton({ children = "Reserve a spot", tone = "acid" }) {
@@ -191,14 +187,16 @@ export default function Offer() {
   const [currency, setCurrency] = useState("CAD");
   const { rate, live } = useCadUsdRate();
   const started = useSpotsStarted();
-  const tier = tierState(started);
-  const priceCad = TIERS[tier.index].price;
-  const nextCad = TIERS[tier.index + 1]?.price;
+  const tier = spotState(started);
+  const founding = tier.phase === "founding";
+  const priceCad = founding ? FOUNDING_CAD : STANDARD_CAD;
   const show = (cad) => (currency === "CAD" ? cad : Math.round(cad * rate));
   const amount = show(priceCad);
   const spotsLine = tier.soldOut
     ? `All ${TOTAL_SPOTS} spots are taken. Book a call to join the waiting list.`
-    : `${tier.left} of ${TIERS[tier.index].spots} spots left at this price${nextCad ? `. Next price $${show(nextCad)}.` : "."}`;
+    : founding
+      ? `Founding rate: ${tier.left} of ${FOUNDING_SPOTS} spots left. Keep it for ${FOUNDING_MONTHS} months. Then $${show(STANDARD_CAD)}.`
+      : `${tier.left} of ${TOTAL_SPOTS - FOUNDING_SPOTS} spots left at the standard price. The founding rate is sold out.`;
   const toggleCurrency = () => setCurrency((c) => (c === "CAD" ? "USD" : "CAD"));
   const rateNote =
     currency === "CAD"
@@ -239,11 +237,16 @@ export default function Offer() {
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
           <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
+            {founding && (
+              <span className="font-display text-2xl text-[var(--muted)] line-through decoration-2 sm:text-3xl" aria-label={`Regular price ${show(STANDARD_CAD)}`}>
+                ${show(STANDARD_CAD)}
+              </span>
+            )}
             <strong className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)] sm:text-7xl">
               <AnimatedAmount value={amount} />
             </strong>
             <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
-            <span>a month, month to month.</span>
+            <span>{founding ? "a month founding rate, regular price $" + show(STANDARD_CAD) + ". Month to month." : "a month, month to month."}</span>
           </div>
         </div>
         <p className="mt-4 text-sm text-[var(--paper)]">{spotsLine}</p>
@@ -322,34 +325,36 @@ export default function Offer() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
+              {founding && (
+                <div className="font-display text-4xl text-[var(--muted)] line-through decoration-2 sm:text-5xl" aria-label={`Regular price ${show(STANDARD_CAD)}`}>
+                  ${show(STANDARD_CAD)}
+                </div>
+              )}
               <div className="font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[var(--acid)] sm:text-8xl">
                 <AnimatedAmount value={amount} />
               </div>
               <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
             </div>
-            <p className="mt-5 text-xl">per month, month to month. One agent every month, stop any month.</p>
+            <p className="mt-5 text-xl">{founding ? "founding rate per month, locked for 12 months. Regular price $" + show(STANDARD_CAD) + "." : "per month, month to month."} One agent every month, stop any month.</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              {TOTAL_SPOTS} spots in three price steps. Offer closes {CLOSE_DATE}.
+              {TOTAL_SPOTS} spots in total. Offer closes {CLOSE_DATE}.
             </p>
-            <ol className="mt-6 grid max-w-xl grid-cols-3 gap-3" aria-label="Price steps">
-              {TIERS.map((t, i) => {
-                const full = i < tier.index || (tier.soldOut && i === tier.index);
-                const open = !tier.soldOut && i === tier.index;
-                return (
-                  <li
-                    key={t.price}
-                    className={`border p-3 ${open ? "border-[var(--acid)] bg-[var(--ink-3)]" : "border-[var(--line)]"} ${full ? "opacity-60" : ""}`}
-                  >
-                    <div className={`font-display text-2xl tracking-tight ${full ? "line-through" : ""} ${open ? "text-[var(--acid)]" : ""}`}>
-                      ${show(t.price)}
-                    </div>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
-                      {full ? "Sold out" : open ? `${tier.left} left` : `${t.spots} spots`}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+            <div className="mt-6 grid max-w-xl grid-cols-2 gap-3">
+              <div className={`border p-4 ${founding && !tier.soldOut ? "border-[var(--acid)] bg-[var(--ink-3)]" : "border-[var(--line)] opacity-60"}`}>
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Founding member</div>
+                <div className={`font-display mt-1 text-2xl tracking-tight ${founding ? "text-[var(--acid)]" : "line-through"}`}>${show(FOUNDING_CAD)}</div>
+                <div className="mt-1 text-xs text-[var(--muted)]">
+                  {founding ? `${tier.left} of ${FOUNDING_SPOTS} left. Locked for ${FOUNDING_MONTHS} months.` : "Sold out"}
+                </div>
+              </div>
+              <div className={`border p-4 ${!founding && !tier.soldOut ? "border-[var(--acid)] bg-[var(--ink-3)]" : "border-[var(--line)]"} ${tier.soldOut ? "opacity-60" : ""}`}>
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Standard</div>
+                <div className={`font-display mt-1 text-2xl tracking-tight ${!founding && !tier.soldOut ? "text-[var(--acid)]" : ""}`}>${show(STANDARD_CAD)}</div>
+                <div className="mt-1 text-xs text-[var(--muted)]">
+                  {tier.soldOut ? "Sold out" : founding ? `After the founding spots` : `${tier.left} of ${TOTAL_SPOTS - FOUNDING_SPOTS} left`}
+                </div>
+              </div>
+            </div>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>
           <div>
@@ -374,15 +379,15 @@ export default function Offer() {
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
               Your friend mentions your name when they book. One referral discount at a time per person, and it does not
-              combine with other offers.
+              combine with other offers, including the founding-member rate.
             </p>
           </div>
           <div className="border hairline bg-[var(--ink)] p-8">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">For each of you</div>
             <div className="font-display mt-4 text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
-              <AnimatedAmount value={Math.round(amount * 0.9)} />
+              <AnimatedAmount value={show(Math.round(STANDARD_CAD * 0.9))} />
             </div>
-            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={amount} />. Shown in {currency}.</p>
+            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={show(STANDARD_CAD)} />. Shown in {currency}. Founding members keep their locked rate instead.</p>
           </div>
         </div>
       </section>

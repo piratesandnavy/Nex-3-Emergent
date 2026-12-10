@@ -342,7 +342,7 @@ export default function Offer() {
             <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Our three-session AI workshop, regular price</div>
-                <div className="font-display mt-2 text-[3.5rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--paper)]">
+                <div className="font-display mt-2 text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--paper)]">
                   ${show(WORKSHOP_CAD)}
                 </div>
               </div>

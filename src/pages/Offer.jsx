@@ -193,9 +193,11 @@ export default function Offer() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <BookButton />
-          <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-base ${BODY}`}>
-            <strong className="text-[var(--paper)]"><AnimatedAmount value={amount} /></strong>
-            <CurrencyToggle currency={currency} onToggle={toggleCurrency} />
+          <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
+            <strong className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)] sm:text-7xl">
+              <AnimatedAmount value={amount} />
+            </strong>
+            <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
             <span>a month, month to month. 15 spots.</span>
           </div>
         </div>

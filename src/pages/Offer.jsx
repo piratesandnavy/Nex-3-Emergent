@@ -8,7 +8,20 @@ import ContactCTA from "@/components/site/ContactCTA";
 const BOOKING_URL = "https://cal.com/purmehdi/30min";
 const CLOSE_DATE = "December 31";
 // The price is set and billed in Canadian dollars. USD is a display-only conversion.
-const PRICE_CAD = 599;
+// One promotion price. Spots taken come from /spots.json ({"started": N}),
+// which Nex3 updates as each client starts paying.
+const PRICE_CAD = 699;
+const TOTAL_SPOTS = 15;
+// What a client takes away beyond the agent itself (no dollar values on purpose).
+const TAKEAWAYS = [
+  ["A way to choose what to automate next.", "You learn to rate tasks by payoff and by how clear the rules are, so the fifth agent needs no consultant."],
+  ["Templates you keep.", "Your task worksheet and Agent Brief work for every agent you build later."],
+  ["Confidence reviewing AI work.", "You watch the agent in review mode and learn what to approve, what to fix and what never to hand over."],
+  ["Proof, not promises.", "A one-page report with accuracy and hours saved, so you decide with facts whether to keep going."],
+  ["A plan for what comes next.", "Month two starts with a chosen next task, not a blank page."],
+];
+const WORKSHOP_CAD = 999; // the three-session AI workshop, shown only as a reference point
+const FALLBACK_STARTED = 0;
 // Approximate CAD to USD rate, used only if the live rate cannot be loaded.
 const FALLBACK_RATE = 0.72;
 const RATE_URL = "https://api.frankfurter.dev/v1/latest?base=CAD&symbols=USD";
@@ -131,6 +144,29 @@ function CurrencyToggle({ currency, onToggle, large = false }) {
   );
 }
 
+function useSpotsStarted() {
+  const [started, setStarted] = useState(FALLBACK_STARTED);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/spots.json?t=${Date.now()}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const n = Number(d && d.started);
+        if (!cancelled && Number.isFinite(n) && n >= 0) setStarted(Math.floor(n));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return started;
+}
+
+function spotState(started) {
+  const left = Math.max(TOTAL_SPOTS - started, 0);
+  return { left, soldOut: left === 0 };
+}
+
 function BookButton({ children = "Reserve a spot", tone = "acid" }) {
   const cls =
     tone === "acid"
@@ -153,12 +189,19 @@ export default function Offer() {
   useLenis();
   const [currency, setCurrency] = useState("CAD");
   const { rate, live } = useCadUsdRate();
-  const amount = currency === "CAD" ? PRICE_CAD : Math.round(PRICE_CAD * rate);
+  const started = useSpotsStarted();
+  const tier = spotState(started);
+  const priceCad = PRICE_CAD;
+  const show = (cad) => (currency === "CAD" ? cad : Math.round(cad * rate));
+  const amount = show(priceCad);
+  const spotsLine = tier.soldOut
+    ? `All ${TOTAL_SPOTS} spots are taken. Book a call to join the waiting list.`
+    : `${tier.left} of ${TOTAL_SPOTS} spots left at this price.`;
   const toggleCurrency = () => setCurrency((c) => (c === "CAD" ? "USD" : "CAD"));
   const rateNote =
     currency === "CAD"
       ? "Billed in Canadian dollars. Click CAD to see US dollars."
-      : `About US$${amount}, at ${live ? "today's" : "an approximate"} rate of 1 CAD = ${rate.toFixed(4)} USD. You are billed $${PRICE_CAD} CAD.`;
+      : `About US$${amount}, at ${live ? "today's" : "an approximate"} rate of 1 CAD = ${rate.toFixed(4)} USD. You are billed $${priceCad} CAD.`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -192,14 +235,17 @@ export default function Offer() {
           and hand you a one-page report on what it saved. Start with the task that annoys you most.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <BookButton />
-          <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-base ${BODY}`}>
-            <strong className="text-[var(--paper)]"><AnimatedAmount value={amount} /></strong>
-            <CurrencyToggle currency={currency} onToggle={toggleCurrency} />
-            <span>a month, month to month. 15 spots.</span>
+          <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
+          <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base ${BODY}`}>
+            <strong className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)] sm:text-7xl">
+              <AnimatedAmount value={amount} />
+            </strong>
+            <CurrencyToggle currency={currency} onToggle={toggleCurrency} large />
+            <span>a month, month to month.</span>
           </div>
         </div>
-        <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+        <p className="mt-4 text-sm text-[var(--paper)]">{spotsLine}</p>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
           Start with a free 30-minute call. Pay only if you decide to begin
         </p>
       </section>
@@ -269,6 +315,26 @@ export default function Offer() {
         </div>
       </section>
 
+      {/* Takeaways */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10 sm:pt-24">
+        <h2 className="font-display max-w-3xl text-3xl leading-[1.05] tracking-tight sm:text-5xl">
+          What you take away, beyond the agent.
+        </h2>
+        <p className={`mt-5 max-w-2xl text-base sm:text-lg ${BODY}`}>
+          The agent is the visible result. These are what stay with you and your team.
+        </p>
+        <ul className="mt-10 grid max-w-4xl gap-x-12 gap-y-6 sm:grid-cols-2">
+          {TAKEAWAYS.map(([b, rest]) => (
+            <li key={b} className="flex gap-4">
+              <Check className="mt-1 h-5 w-5 flex-none text-[var(--acid)]" aria-hidden="true" />
+              <p className={`text-base leading-relaxed ${BODY}`}>
+                <strong className="text-[var(--paper)]">{b}</strong> {rest}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Price */}
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -281,12 +347,16 @@ export default function Offer() {
             </div>
             <p className="mt-5 text-xl">per month, month to month. One agent every month, stop any month.</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              15 spots only. Offer closes {CLOSE_DATE}.
+              {TOTAL_SPOTS} spots in total. Offer closes {CLOSE_DATE}.
+            </p>
+            <p className="mt-6 max-w-xl text-base">
+              For comparison, our three-session AI workshop is ${show(WORKSHOP_CAD)}. This program gives you a new working
+              agent every month.
             </p>
             <p className="mt-6 min-h-[2.5rem] max-w-md text-sm text-[var(--muted)]" aria-live="polite">{rateNote}</p>
           </div>
           <div>
-            <BookButton />
+            <BookButton>{tier.soldOut ? "Join the waiting list" : "Reserve a spot"}</BookButton>
             <p className="mt-4 text-sm text-[var(--muted)]">Booking opens a free 30-minute call with the Nex3 team. If it is a fit, you start the monthly plan after the call. Nothing to pay before it.</p>
           </div>
         </div>
@@ -313,9 +383,9 @@ export default function Offer() {
           <div className="border hairline bg-[var(--ink)] p-8">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">For each of you</div>
             <div className="font-display mt-4 text-6xl font-extrabold leading-none tracking-[-0.03em] text-[var(--acid)]">
-              <AnimatedAmount value={Math.round(amount * 0.9)} />
+              <AnimatedAmount value={show(Math.round(PRICE_CAD * 0.9))} />
             </div>
-            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={amount} />. Shown in {currency}.</p>
+            <p className={`mt-3 text-sm ${BODY}`}>a month for 3 months, instead of <AnimatedAmount value={show(PRICE_CAD)} />. Shown in {currency}.</p>
           </div>
         </div>
       </section>

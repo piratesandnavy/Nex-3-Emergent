@@ -82,14 +82,14 @@ const TOPICS = [
     label: "How much does it cost for an organization?",
     Icon: CircleDollarSign,
     answer:
-      "The cost for an organization depends on the scope, complexity, team size, and stage of the work. After a short discovery conversation, Nex3 recommends a focused engagement with clear deliverables, timing, and cost—so your organization knows exactly what it is investing in before work begins.\n\nIf you want to start small, there is also a fixed-price monthly AI Agent Program: one working agent built every month, at $599 CAD a month.",
+      "The cost for an organization depends on the scope, complexity, team size, and stage of the work. After a short discovery conversation, Nex3 recommends a focused engagement with clear deliverables, timing, and cost—so your organization knows exactly what it is investing in before work begins.\n\nIf you want to start small, there is also a fixed-price monthly AI Agent Program: one working agent built every month, at $699 CAD a month.",
     cta: PROGRAM_CTA,
   },
   {
-    label: "What is the $599 AI agent program?",
+    label: "What is the monthly AI agent program?",
     Icon: Bot,
     answer:
-      "It is a monthly program that puts one working AI agent into your business each month, starting with the task that costs you the most time. It starts with a free 30-minute call, and you only pay if you decide to begin. Each month then has a 30-minute scoping call, a 45-minute working session where you watch the agent get built, and a 30-minute review with a one-page report on what it did. You pick from four starting agents: lead follow-up, inbox triage, weekly reporting and intake forms. It is $599 CAD a month, month to month, with 15 spots, and the offer closes December 31. Refer a friend and you both get 10% off your next 3 monthly payments. AI subscriptions and usage fees are paid by you directly to the providers.",
+      "It is a monthly program that puts one working AI agent into your business each month, starting with the task that costs you the most time. It starts with a free 30-minute call, and you only pay if you decide to begin. Each month then has a 30-minute scoping call, a 45-minute working session where you watch the agent get built, and a 30-minute review with a one-page report on what it did. You pick from four starting agents: lead follow-up, inbox triage, weekly reporting and intake forms. It is month to month and priced in Canadian dollars. The promotion price is $699 a month, for 15 spots, and the offer closes December 31. The page shows how many spots are left. Refer a friend and you both get 10% off your next 3 monthly payments. AI subscriptions and usage fees are paid by you directly to the providers.",
     cta: { label: "See the offer", href: "/agent-program" },
   },
   {

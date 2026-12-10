@@ -339,9 +339,12 @@ export default function Offer() {
       <section id="reserve" className="mx-auto max-w-[1400px] px-5 py-20 sm:px-10 sm:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <div className="flex flex-col items-start gap-y-2">
-              <div className="font-display text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)] line-through decoration-[3px]" aria-label={`Workshop value ${show(WORKSHOP_CAD)}`}>
-                ${show(WORKSHOP_CAD)}
+            <div className="flex flex-col items-start gap-y-5">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Workshop value</div>
+                <div className="font-display mt-2 text-[4.25rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--muted)]">
+                  ${show(WORKSHOP_CAD)}
+                </div>
               </div>
               <div>
                 <div className="flex items-center gap-4">

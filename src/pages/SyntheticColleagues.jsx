@@ -73,6 +73,38 @@ function Brand({ className = "" }) {
   );
 }
 
+function FirstTaskPrompt() {
+  const [draft, setDraft] = useState("");
+  const [task, setTask] = useState("");
+
+  const submit = (event) => {
+    event.preventDefault();
+    setTask(draft.trim());
+  };
+
+  return (
+    <form className="sc-first-task" onSubmit={submit}>
+      <p className="sc-tool__eyebrow">Try this · Choose your field test</p>
+      <h3>Name one task you regularly put off.</h3>
+      <div className="sc-first-task__controls">
+        <label htmlFor="first-task">Your repeating task</label>
+        <div>
+          <input
+            id="first-task"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="e.g. sending invoice reminders"
+          />
+          <button type="submit">Use this task</button>
+        </div>
+      </div>
+      <p className="sc-first-task__result" aria-live="polite">
+        {task ? <>Your first field test: <strong>{task}</strong></> : "Start with one process that repeats and is easy to measure."}
+      </p>
+    </form>
+  );
+}
+
 export default function SyntheticColleagues() {
   usePageMeta();
   const progress = useReadingProgress();
@@ -110,6 +142,14 @@ export default function SyntheticColleagues() {
               Your business doesn’t need an AI department. It needs a helpful colleague.
             </p>
           </div>
+          <figure className="sc-hero-art">
+            <img
+              src="/images/blog/collaboration-orbit.png"
+              alt="A business owner with email, scheduling, invoice and research tasks moving around her"
+              width="1536"
+              height="1024"
+            />
+          </figure>
         </section>
 
         {/* Opening */}
@@ -182,6 +222,7 @@ export default function SyntheticColleagues() {
               </aside>
             </div>
           </div>
+          <FirstTaskPrompt />
         </section>
 
         {/* Start small */}
@@ -227,23 +268,44 @@ export default function SyntheticColleagues() {
             </div>
             <TaskSorter />
           </div>
+          <figure className="sc-editorial-art sc-editorial-art--wide">
+            <img
+              src="/images/blog/decision-boundary.png"
+              alt="Tasks moving from autonomous work through spot checks to human approval"
+              loading="lazy"
+            />
+            <figcaption>Move quickly where the risk is low. Keep a person at the consequential boundary.</figcaption>
+          </figure>
         </section>
 
         {/* Team */}
         <section id="team" className="sc-section">
           <p className="eyebrow">Your people</p>
           <h2>Your team needs to learn too</h2>
-          <div className="reading-copy">
-            <p>
-              If you have employees, or a bookkeeper or consultant who works with you, the change will touch them. People
-              who feel left out of an AI rollout tend to resist it, quietly or openly. People who are taught to use it tend
-              to find it useful.
-            </p>
-            <p>
-              Yet only 36% of workers say they have received training on how to work with AI agents, according to one
-              recent study. At NEX3, we take teaching your team as a priority, and it pays off the first time someone
-              catches an error in the automated system that can save a customer or money.
-            </p>
+          <div className="sc-team-layout">
+            <figure className="sc-editorial-art">
+              <img src="/images/blog/team-learning.png" alt="Three colleagues reviewing an AI-assisted workflow together" loading="lazy" />
+            </figure>
+            <div className="reading-copy">
+              <p>
+                If you have employees, or a bookkeeper or consultant who works with you, the change will touch them. People
+                who feel left out of an AI rollout tend to resist it, quietly or openly. People who are taught to use it tend
+                to find it useful.
+              </p>
+              <p>
+                Yet only 36% of workers say they have received training on how to work with AI agents, according to one
+                recent study. At NEX3, we take teaching your team as a priority, and it pays off the first time someone
+                catches an error in the automated system that can save a customer or money.
+              </p>
+              <details className="sc-review-questions">
+                <summary>Three questions for the first team review</summary>
+                <ul>
+                  <li>Where did the system save time?</li>
+                  <li>What required correction?</li>
+                  <li>What should never happen without approval?</li>
+                </ul>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -306,6 +368,10 @@ export default function SyntheticColleagues() {
             Three repeatable steps work for most small businesses. Sign up for NEX3 Founders Program and:
           </p>
           <ThreeSteps />
+          <figure className="sc-editorial-art sc-editorial-art--wide">
+            <img src="/images/blog/repeat-loop.png" alt="A business owner moving one task through a repeat-and-review loop" loading="lazy" />
+            <figcaption>Pick one task. Set a checkpoint. Measure. Review. Add the next task only when the first is reliable.</figcaption>
+          </figure>
           <ol className="sc-list">
             <li>Pick one task that repeats every week. Make it specific, such as “turn each new lead into a drafted reply within an hour.”</li>
             <li>Set a human checkpoint and a measure. Decide who reviews the output and what success looks like, such as response time or hours saved.</li>

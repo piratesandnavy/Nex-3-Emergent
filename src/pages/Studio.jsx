@@ -191,43 +191,6 @@ function HexArt() {
   );
 }
 
-function RibbonArt() {
-  const ribs = Array.from({ length: 34 }, (_, i) => i);
-  return (
-    <svg viewBox="0 0 450 150" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="ribbon-bg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#3b3b3a" />
-          <stop offset="0.5" stopColor="#8c8c88" />
-          <stop offset="1" stopColor="#5a5a58" />
-        </linearGradient>
-      </defs>
-      <rect width="450" height="150" fill="url(#ribbon-bg)" />
-      {ribs.map((i) => {
-        const x = -40 + i * 15;
-        return (
-          <g key={i}>
-            <path
-              d={`M${x} 160 C ${x + 10} 90, ${x + 60} 40, ${x + 170} -10`}
-              fill="none"
-              stroke="#1c1c1c"
-              strokeOpacity="0.55"
-              strokeWidth="6"
-            />
-            <path
-              d={`M${x + 3} 160 C ${x + 13} 90, ${x + 63} 40, ${x + 173} -10`}
-              fill="none"
-              stroke="#f4f3ee"
-              strokeOpacity="0.75"
-              strokeWidth="1.2"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* Archive data                                                        */
 /* ------------------------------------------------------------------ */
@@ -278,7 +241,8 @@ const ARCHIVE = [
     year: "2026",
     title: "Synthetic Colleagues",
     body: "What changes when AI isn’t a tool, but a collaborator?",
-    Art: RibbonArt,
+    image: "/images/blog/collaboration-orbit.png",
+    imageAlt: "A business owner with email, scheduling, invoice and research tasks moving around her",
     href: "/blog/synthetic-colleagues",
   },
 ];
@@ -317,7 +281,7 @@ const CLIENTS = [
 /* ------------------------------------------------------------------ */
 
 function ArchiveCard({ item, i }) {
-  const { Art, size, href } = item;
+  const { Art, image, imageAlt, size, href } = item;
   const large = size === "lg";
   const internal = href && href.startsWith("/");
   let Wrapper = "div";
@@ -347,7 +311,11 @@ function ArchiveCard({ item, i }) {
       <Wrapper {...wrapperProps} className="flex h-full flex-col">
         <div className={`relative overflow-hidden ${large ? "h-44 sm:h-[175px]" : "h-40 sm:h-[150px]"}`}>
           <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
-            <Art />
+            {image ? (
+              <img className="h-full w-full object-cover" src={image} alt={imageAlt} loading="lazy" />
+            ) : (
+              <Art />
+            )}
           </div>
         </div>
         <div className="flex flex-1 justify-between gap-6 px-5 pb-7 pt-5">

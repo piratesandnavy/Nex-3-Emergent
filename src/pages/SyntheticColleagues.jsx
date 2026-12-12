@@ -126,6 +126,126 @@ function PainPoint({ children }) {
 
 const EMPHASIS = { fontWeight: 700, fontSize: "1.25em", color: "#f5f5f0" };
 
+// A short eligibility question above the SR&ED spotlight. The answer is visual only; nothing is stored.
+function CraQuestion() {
+  const [choice, setChoice] = useState(null);
+  const options = ["Yes", "No", "Not sure"];
+  const notes = {
+    Yes: "Noted: you have claimed before. Tell us about it in your consult.",
+    No: "Noted: no claims yet. The eligibility check below applies to you.",
+    "Not sure": "Noted: not sure. We can check your past filings together.",
+  };
+  return (
+    <div style={{ margin: "0 0 24px 0", padding: "24px 28px", background: "#1c1c21", borderTop: "2px solid #d4ff6b" }}>
+      <p
+        style={{
+          margin: "0 0 10px 0",
+          fontFamily: "ui-monospace, monospace",
+          fontSize: 12,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "#d4ff6b",
+          fontWeight: 700,
+        }}
+      >
+        Eligibility check
+      </p>
+      <h3 style={{ margin: "0 0 20px 0", fontSize: 26, fontWeight: 700, lineHeight: 1.2, color: "#f5f5f0" }}>
+        Have you claimed SR&amp;ED or other CRA incentives before?
+      </h3>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {options.map((label) => {
+          const selected = choice === label;
+          return (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setChoice(label)}
+              style={{
+                padding: "12px 22px",
+                fontFamily: "ui-monospace, monospace",
+                fontWeight: 700,
+                letterSpacing: "0.12em",
+                fontSize: 14,
+                cursor: "pointer",
+                background: selected ? "#d4ff6b" : "transparent",
+                color: selected ? "#0a0a0a" : "#f5f5f0",
+                border: `2px solid ${selected ? "#d4ff6b" : "#f5f5f0"}`,
+              }}
+            >
+              {label.toUpperCase()}
+            </button>
+          );
+        })}
+      </div>
+      {choice && (
+        <p aria-live="polite" style={{ marginTop: 14, fontSize: 14, color: "#c9c8c2" }}>
+          {notes[choice]}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// The key point, with a reader response. The choice is visual only; nothing is stored.
+function AgreeCallout() {
+  const [choice, setChoice] = useState(null);
+  const buttonBase = {
+    padding: "14px 26px",
+    fontFamily: "ui-monospace, monospace",
+    fontWeight: 700,
+    letterSpacing: "0.12em",
+    fontSize: 14,
+    cursor: "pointer",
+  };
+  return (
+    <>
+      <aside
+        className="sc-callout"
+        style={{
+          fontSize: "1.5em",
+          fontWeight: 700,
+          color: "#f5f5f0",
+          lineHeight: 1.35,
+          background: "#1c1c21",
+          padding: "28px 32px",
+          border: "2px solid #d4ff6b",
+          margin: "24px 0",
+        }}
+      >
+        It does not need to replace you to save you hours each week. It only needs to take over the parts that do not
+        require your judgment.
+      </aside>
+      <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
+        <button
+          type="button"
+          aria-pressed={choice === "agree"}
+          onClick={() => setChoice("agree")}
+          style={{ ...buttonBase, background: "#d4ff6b", color: "#0a0a0a", border: "2px solid #d4ff6b" }}
+        >
+          AGREE
+        </button>
+        <button
+          type="button"
+          aria-pressed={choice === "disagree"}
+          onClick={() => setChoice("disagree")}
+          style={{ ...buttonBase, background: "transparent", color: "#f5f5f0", border: "2px solid #f5f5f0" }}
+        >
+          DISAGREE
+        </button>
+      </div>
+      {choice && (
+        <p aria-live="polite" style={{ marginTop: 12, fontSize: 14, color: "#c9c8c2" }}>
+          {choice === "agree"
+            ? "Noted: you agree that AI should take over the work that does not need your judgment."
+            : "Noted: you disagree. Let us talk about where your judgment has to stay."}
+        </p>
+      )}
+    </>
+  );
+}
+
 export default function SyntheticColleagues() {
   usePageMeta();
   const progress = useReadingProgress();
@@ -239,10 +359,7 @@ export default function SyntheticColleagues() {
                 That is where AI tends to help most right away. It can draft, sort, summarize, and check. It can read a
                 stack of messages and tell you which ones need an answer today.
               </p>
-              <aside className="sc-callout">
-                It does not need to replace you to save you hours each week. It only needs to take over the parts that
-                do not require your judgment.
-              </aside>
+              <AgreeCallout />
             </div>
           </div>
           <FirstTaskPrompt />
@@ -358,7 +475,7 @@ export default function SyntheticColleagues() {
                   margin: "8px 0",
                 }}
               >
-                BUILD YOUR FIRST AI AGENT PROGRAM →
+                LET US PROVIDE YOUR TRAINING →
               </Link>
             </div>
           </div>
@@ -389,7 +506,16 @@ export default function SyntheticColleagues() {
                 plan around it.
               </p>
             </div>
-            <aside className="eligibility-spotlight">
+            <div>
+              <CraQuestion />
+            <aside className="eligibility-spotlight" style={{ position: "relative" }}>
+              <img
+                src="/images/blog/qminded-logo.png"
+                alt="QMinded"
+                width="200"
+                height="71"
+                style={{ position: "absolute", top: 20, right: 24, width: 120, height: "auto", pointerEvents: "none" }}
+              />
               <p className="eyebrow">Spotlight · Eligibility</p>
               <h3>Does your work qualify?</h3>
               <p className="eligibility-spotlight__lede">
@@ -413,6 +539,7 @@ export default function SyntheticColleagues() {
                 Keep time logs and project notes from day one. The claim depends on evidence, not intentions.
               </p>
             </aside>
+            </div>
           </div>
         </section>
 

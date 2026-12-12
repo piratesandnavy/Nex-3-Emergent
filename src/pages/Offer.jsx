@@ -188,7 +188,7 @@ function BookButton({ children = "Book a free 30-minute call", tone = "acid" }) 
 
 export default function Offer() {
   useLenis();
-  const [currency, setCurrency] = useState("CAD");
+  const [currency, setCurrency] = useState("USD");
   const { rate, live } = useCadUsdRate();
   const started = useSpotsStarted();
   const tier = spotState(started);

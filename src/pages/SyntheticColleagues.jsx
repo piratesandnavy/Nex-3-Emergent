@@ -126,6 +126,68 @@ function PainPoint({ children }) {
 
 const EMPHASIS = { fontWeight: 700, fontSize: "1.25em", color: "#f5f5f0" };
 
+// A short eligibility question above the SR&ED spotlight. The answer is visual only; nothing is stored.
+function CraQuestion() {
+  const [choice, setChoice] = useState(null);
+  const options = ["Yes", "No", "Not sure"];
+  const notes = {
+    Yes: "Noted: you have claimed before. Tell us about it in your consult.",
+    No: "Noted: no claims yet. The eligibility check below applies to you.",
+    "Not sure": "Noted: not sure. We can check your past filings together.",
+  };
+  return (
+    <div style={{ margin: "0 0 24px 0", padding: "24px 28px", background: "#1c1c21", borderTop: "2px solid #d4ff6b" }}>
+      <p
+        style={{
+          margin: "0 0 10px 0",
+          fontFamily: "ui-monospace, monospace",
+          fontSize: 12,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "#d4ff6b",
+          fontWeight: 700,
+        }}
+      >
+        Eligibility check
+      </p>
+      <h3 style={{ margin: "0 0 20px 0", fontSize: 26, fontWeight: 700, lineHeight: 1.2, color: "#f5f5f0" }}>
+        Have you claimed SR&amp;ED or other CRA incentives before?
+      </h3>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {options.map((label) => {
+          const selected = choice === label;
+          return (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setChoice(label)}
+              style={{
+                padding: "12px 22px",
+                fontFamily: "ui-monospace, monospace",
+                fontWeight: 700,
+                letterSpacing: "0.12em",
+                fontSize: 14,
+                cursor: "pointer",
+                background: selected ? "#d4ff6b" : "transparent",
+                color: selected ? "#0a0a0a" : "#f5f5f0",
+                border: `2px solid ${selected ? "#d4ff6b" : "#f5f5f0"}`,
+              }}
+            >
+              {label.toUpperCase()}
+            </button>
+          );
+        })}
+      </div>
+      {choice && (
+        <p aria-live="polite" style={{ marginTop: 14, fontSize: 14, color: "#c9c8c2" }}>
+          {notes[choice]}
+        </p>
+      )}
+    </div>
+  );
+}
+
 // The key point, with a reader response. The choice is visual only; nothing is stored.
 function AgreeCallout() {
   const [choice, setChoice] = useState(null);
@@ -444,7 +506,16 @@ export default function SyntheticColleagues() {
                 plan around it.
               </p>
             </div>
-            <aside className="eligibility-spotlight">
+            <div>
+              <CraQuestion />
+            <aside className="eligibility-spotlight" style={{ position: "relative" }}>
+              <img
+                src="/images/blog/qminded-logo.png"
+                alt="QMinded"
+                width="200"
+                height="71"
+                style={{ position: "absolute", top: 20, right: 24, width: 120, height: "auto", pointerEvents: "none" }}
+              />
               <p className="eyebrow">Spotlight · Eligibility</p>
               <h3>Does your work qualify?</h3>
               <p className="eligibility-spotlight__lede">
@@ -468,6 +539,7 @@ export default function SyntheticColleagues() {
                 Keep time logs and project notes from day one. The claim depends on evidence, not intentions.
               </p>
             </aside>
+            </div>
           </div>
         </section>
 

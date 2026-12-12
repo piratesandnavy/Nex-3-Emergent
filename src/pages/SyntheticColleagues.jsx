@@ -413,7 +413,7 @@ export default function SyntheticColleagues() {
                   margin: "8px 0",
                 }}
               >
-                BUILD YOUR FIRST AI AGENT PROGRAM →
+                LET US PROVIDE YOUR TRAINING →
               </Link>
             </div>
           </div>

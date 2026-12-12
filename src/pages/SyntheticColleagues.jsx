@@ -126,6 +126,64 @@ function PainPoint({ children }) {
 
 const EMPHASIS = { fontWeight: 700, fontSize: "1.25em", color: "#f5f5f0" };
 
+// The key point, with a reader response. The choice is visual only; nothing is stored.
+function AgreeCallout() {
+  const [choice, setChoice] = useState(null);
+  const buttonBase = {
+    padding: "14px 26px",
+    fontFamily: "ui-monospace, monospace",
+    fontWeight: 700,
+    letterSpacing: "0.12em",
+    fontSize: 14,
+    cursor: "pointer",
+  };
+  return (
+    <>
+      <aside
+        className="sc-callout"
+        style={{
+          fontSize: "1.5em",
+          fontWeight: 700,
+          color: "#f5f5f0",
+          lineHeight: 1.35,
+          background: "#1c1c21",
+          padding: "28px 32px",
+          border: "2px solid #d4ff6b",
+          margin: "24px 0",
+        }}
+      >
+        It does not need to replace you to save you hours each week. It only needs to take over the parts that do not
+        require your judgment.
+      </aside>
+      <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
+        <button
+          type="button"
+          aria-pressed={choice === "agree"}
+          onClick={() => setChoice("agree")}
+          style={{ ...buttonBase, background: "#d4ff6b", color: "#0a0a0a", border: "2px solid #d4ff6b" }}
+        >
+          AGREE
+        </button>
+        <button
+          type="button"
+          aria-pressed={choice === "disagree"}
+          onClick={() => setChoice("disagree")}
+          style={{ ...buttonBase, background: "transparent", color: "#f5f5f0", border: "2px solid #f5f5f0" }}
+        >
+          DISAGREE
+        </button>
+      </div>
+      {choice && (
+        <p aria-live="polite" style={{ marginTop: 12, fontSize: 14, color: "#c9c8c2" }}>
+          {choice === "agree"
+            ? "Noted: you agree that AI should take over the work that does not need your judgment."
+            : "Noted: you disagree. Let us talk about where your judgment has to stay."}
+        </p>
+      )}
+    </>
+  );
+}
+
 export default function SyntheticColleagues() {
   usePageMeta();
   const progress = useReadingProgress();
@@ -239,10 +297,7 @@ export default function SyntheticColleagues() {
                 That is where AI tends to help most right away. It can draft, sort, summarize, and check. It can read a
                 stack of messages and tell you which ones need an answer today.
               </p>
-              <aside className="sc-callout">
-                It does not need to replace you to save you hours each week. It only needs to take over the parts that
-                do not require your judgment.
-              </aside>
+              <AgreeCallout />
             </div>
           </div>
           <FirstTaskPrompt />

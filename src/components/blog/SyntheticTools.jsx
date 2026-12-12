@@ -60,7 +60,7 @@ export function MeasureSavings() {
   return (
     <figure className="sc-tool" data-testid="sc-measure">
       <p className="sc-tool__eyebrow">Interactive · Measure one task</p>
-      <h3 className="sc-tool__title">What would one repeating task give back?</h3>
+      <h3 className="sc-tool__title">Did the numbers move after one month?</h3>
       <div className="sc-tool__inputs">
         <label>
           Minutes per time
@@ -82,17 +82,20 @@ export function MeasureSavings() {
           <small>per month</small>
         </div>
         <div>
-          <span>After</span>
+          <span>After one month</span>
           <strong>{(after / 60).toFixed(1)} h</strong>
           <small>per month</small>
         </div>
         <div className="sc-tool__hi">
-          <span>Returned</span>
+          <span>Change</span>
           <strong>{(saved / 60).toFixed(1)} h</strong>
           <small>per month</small>
         </div>
       </div>
-      <figcaption>Illustrative only. Measure your own numbers for a month before and after.</figcaption>
+      <figcaption>
+        After a month, compare. If the numbers did not move, you learned something for almost no money. If they did,
+        repeat the pattern in the next area.
+      </figcaption>
     </figure>
   );
 }

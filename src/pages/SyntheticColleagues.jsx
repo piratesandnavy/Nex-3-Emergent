@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Nex3Logo from "@/components/site/Nex3Logo";
-import { TaskSorter, MeasureSavings, SrEdCalculator, ThreeSteps } from "@/components/blog/SyntheticTools";
+import { TaskSorter, MeasureSavings, ThreeSteps } from "@/components/blog/SyntheticTools";
 import "@/pages/blog.css";
 import "@/pages/synthetic.css";
 
@@ -75,11 +75,13 @@ function Brand({ className = "" }) {
 
 function FirstTaskPrompt() {
   const [draft, setDraft] = useState("");
-  const [task, setTask] = useState("");
+  const navigate = useNavigate();
 
   const submit = (event) => {
     event.preventDefault();
-    setTask(draft.trim());
+    const task = draft.trim();
+    const query = task ? `?task=${encodeURIComponent(task)}` : "";
+    navigate(`/agent-program${query}`);
   };
 
   return (
@@ -95,15 +97,34 @@ function FirstTaskPrompt() {
             onChange={(event) => setDraft(event.target.value)}
             placeholder="e.g. sending invoice reminders"
           />
-          <button type="submit">Use this task</button>
+          <button type="submit">Build your first AI agent →</button>
         </div>
       </div>
       <p className="sc-first-task__result" aria-live="polite">
-        {task ? <>Your first field test: <strong>{task}</strong></> : "Start with one process that repeats and is easy to measure."}
+        Start with one process that repeats and is easy to measure.
       </p>
     </form>
   );
 }
+
+// A pain point the reader can tick. The check is visual only; nothing is stored.
+function PainPoint({ children }) {
+  const [checked, setChecked] = useState(false);
+  return (
+    <li style={{ display: "flex", alignItems: "flex-start", gap: 12, borderLeft: "none" }}>
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(event) => setChecked(event.target.checked)}
+        aria-label={`Pick: ${children}`}
+        style={{ marginTop: 6, flexShrink: 0, width: 18, height: 18, accentColor: "#d4ff6b", cursor: "pointer" }}
+      />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+const EMPHASIS = { fontWeight: 700, fontSize: "1.25em", color: "#f5f5f0" };
 
 export default function SyntheticColleagues() {
   usePageMeta();
@@ -155,7 +176,7 @@ export default function SyntheticColleagues() {
         {/* Opening */}
         <section id="helpful" className="sc-section">
           <p className="eyebrow">The question</p>
-          <h2>Not whether AI matters, but whether it can help without a six-month project</h2>
+          <h2>Should AI replace my employees or empower them?</h2>
           <div className="sc-intro-split">
             <div className="reading-copy">
               <p>
@@ -199,15 +220,17 @@ export default function SyntheticColleagues() {
         {/* Where AI helps */}
         <section className="sc-section sc-section--tinted">
           <p className="eyebrow">Where to begin</p>
-          <h2>AI is best at the work you already dread</h2>
+          <h2>
+            AI is best at the work you already <em><u>dread</u></em>
+          </h2>
           <div className="two-column">
             <div className="reading-copy">
               <p>Think about the parts of your week that drain you:</p>
-              <ul className="sc-list">
-                <li>Writing the same follow-up email for the fifth time.</li>
-                <li>Digging through invoices to find one missing number.</li>
-                <li>Answering the same three questions from new customers.</li>
-                <li>Summarizing a long supplier contract before a call.</li>
+              <ul className="sc-list" style={{ listStyle: "none", paddingLeft: 0 }}>
+                <PainPoint>Writing the same follow-up email for the fifth time.</PainPoint>
+                <PainPoint>Digging through invoices to find one missing number.</PainPoint>
+                <PainPoint>Answering the same three questions from new customers.</PainPoint>
+                <PainPoint>Summarizing a long supplier contract before a call.</PainPoint>
               </ul>
               <p>These tasks are repetitive, time-consuming, and rarely the reason you started your business.</p>
             </div>
@@ -232,7 +255,7 @@ export default function SyntheticColleagues() {
           <div className="two-column">
             <div className="reading-copy">
               <p>
-                The most common mistake we see is trying to automate everything at once. A better approach is to choose
+                <span style={EMPHASIS}>The most common mistake we see is trying to automate everything at once.</span> A better approach is to choose
                 one process that repeats, is easy to measure, and would not be disastrous if it went wrong for a week.
                 Quote requests are a good example. Invoice reminders are another.
               </p>
@@ -245,6 +268,29 @@ export default function SyntheticColleagues() {
             </div>
             <MeasureSavings />
           </div>
+        </section>
+
+        {/* Simple way to begin */}
+        <section className="sc-section">
+          <p className="eyebrow">A simple way to begin</p>
+          <h2>Three repeatable steps</h2>
+          <p className="section-intro">
+            Three repeatable steps work for most small businesses. Sign up for NEX3 Founders Program and:
+          </p>
+          <ThreeSteps />
+          <figure className="sc-editorial-art sc-editorial-art--wide">
+            <img src="/images/blog/repeat-loop.png" alt="A business owner moving one task through a repeat-and-review loop" loading="lazy" />
+            <figcaption>Pick one task. Set a checkpoint. Measure. Review. Add the next task only when the first is reliable.</figcaption>
+          </figure>
+          <ol className="sc-list">
+            <li>Pick one task that repeats every week. Make it specific, such as “turn each new lead into a drafted reply within an hour.”</li>
+            <li>Set a human checkpoint and a measure. Decide who reviews the output and what success looks like, such as response time or hours saved.</li>
+            <li>Review monthly, then expand. Keep what works, fix what does not, and add the next task only after the first one runs reliably.</li>
+          </ol>
+          <p className="reading-copy">
+            Repeat that cycle and you will have a working system in a few months, built on your own results rather than
+            someone else’s hype.
+          </p>
         </section>
 
         {/* Human in charge */}
@@ -297,14 +343,23 @@ export default function SyntheticColleagues() {
                 recent study. At NEX3, we take teaching your team as a priority, and it pays off the first time someone
                 catches an error in the automated system that can save a customer or money.
               </p>
-              <details className="sc-review-questions">
-                <summary>Three questions for the first team review</summary>
-                <ul>
-                  <li>Where did the system save time?</li>
-                  <li>What required correction?</li>
-                  <li>What should never happen without approval?</li>
-                </ul>
-              </details>
+              <Link
+                to="/agent-program"
+                style={{
+                  display: "inline-block",
+                  background: "#d4ff6b",
+                  color: "#0a0a0a",
+                  fontFamily: "ui-monospace, monospace",
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  fontSize: 14,
+                  padding: "18px 26px",
+                  textDecoration: "none",
+                  margin: "8px 0",
+                }}
+              >
+                BUILD YOUR FIRST AI AGENT PROGRAM →
+              </Link>
             </div>
           </div>
         </section>
@@ -316,8 +371,10 @@ export default function SyntheticColleagues() {
           <div className="two-column sred-layout">
             <div className="reading-copy sred-copy">
               <p>
-                A human checkpoint costs money, and for a small business that cost is felt fast. If you are in Canada,
-                the SR&amp;ED tax incentive can change the math.
+                <span style={{ fontWeight: 700, color: "#f5f5f0" }}>
+                  A human checkpoint costs money, and for a small business that cost is felt fast. If you are in Canada,
+                  the SR&amp;ED tax incentive can change the math.
+                </span>
               </p>
               <p>
                 Canadian-controlled private corporations may earn a refundable credit at the enhanced 35% rate, up to a
@@ -332,7 +389,6 @@ export default function SyntheticColleagues() {
                 plan around it.
               </p>
             </div>
-            <SrEdCalculator />
             <aside className="eligibility-spotlight">
               <p className="eyebrow">Spotlight · Eligibility</p>
               <h3>Does your work qualify?</h3>
@@ -358,29 +414,6 @@ export default function SyntheticColleagues() {
               </p>
             </aside>
           </div>
-        </section>
-
-        {/* Simple way to begin */}
-        <section className="sc-section">
-          <p className="eyebrow">A simple way to begin</p>
-          <h2>Three repeatable steps</h2>
-          <p className="section-intro">
-            Three repeatable steps work for most small businesses. Sign up for NEX3 Founders Program and:
-          </p>
-          <ThreeSteps />
-          <figure className="sc-editorial-art sc-editorial-art--wide">
-            <img src="/images/blog/repeat-loop.png" alt="A business owner moving one task through a repeat-and-review loop" loading="lazy" />
-            <figcaption>Pick one task. Set a checkpoint. Measure. Review. Add the next task only when the first is reliable.</figcaption>
-          </figure>
-          <ol className="sc-list">
-            <li>Pick one task that repeats every week. Make it specific, such as “turn each new lead into a drafted reply within an hour.”</li>
-            <li>Set a human checkpoint and a measure. Decide who reviews the output and what success looks like, such as response time or hours saved.</li>
-            <li>Review monthly, then expand. Keep what works, fix what does not, and add the next task only after the first one runs reliably.</li>
-          </ol>
-          <p className="reading-copy">
-            Repeat that cycle and you will have a working system in a few months, built on your own results rather than
-            someone else’s hype.
-          </p>
         </section>
 
         {/* Professionals */}
@@ -433,7 +466,10 @@ export default function SyntheticColleagues() {
             </p>
           </div>
           <div className="nex3-cta__actions">
-            <a className="nex3-cta__btn nex3-cta__btn--primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link className="nex3-cta__btn nex3-cta__btn--primary" to="/agent-program">
+              Build your first AI agent <span aria-hidden="true">→</span>
+            </Link>
+            <a className="nex3-cta__btn nex3-cta__btn--ghost" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
               Book a call with NEX3 consultants <span aria-hidden="true">→</span>
             </a>
             <Link className="nex3-cta__btn nex3-cta__btn--ghost" to="/studio">

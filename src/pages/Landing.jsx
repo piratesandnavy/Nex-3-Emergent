@@ -13,8 +13,8 @@ export default function Landing() {
       <Nav />
       <Hero />
       <TrustBar />
-      <Marquee />
       <Manifesto />
+      <Marquee />
       <ContactCTA />
     </main>
   );

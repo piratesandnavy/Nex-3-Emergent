@@ -1,4 +1,6 @@
 import "@/App.css";
+import "@/theme.css";
+import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import Landing from "@/pages/Landing";
@@ -19,6 +21,7 @@ function App() {
     : "/";
 
   return (
+    <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} storageKey="nex3-theme">
     <div className="App grain">
       <BrowserRouter
         basename={basename}
@@ -38,9 +41,11 @@ function App() {
         </Routes>
         <Chatbot />
       </BrowserRouter>
-      <Toaster position="bottom-right" theme="dark" />
+      <Toaster position="bottom-right" />
     </div>
+    </ThemeProvider>
   );
 }
 
 export default App;
+

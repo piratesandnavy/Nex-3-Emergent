@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import { TaskSorter, MeasureSavings, ThreeSteps } from "@/components/blog/SyntheticTools";
 import "@/pages/blog.css";
 import "@/pages/synthetic.css";
@@ -262,6 +263,8 @@ export default function SyntheticColleagues() {
 
       <header className="site-header">
         <Brand />
+        <div className="nex3-article-actions">
+          <ThemeToggle />
         <nav aria-label="Article navigation">
           <a href="#helpful" onClick={jump("helpful")}>Start</a>
           <a href="#measure" onClick={jump("measure")}>Measure</a>
@@ -269,6 +272,7 @@ export default function SyntheticColleagues() {
           <a href="#team" onClick={jump("team")}>Team</a>
           <a href="#sred" onClick={jump("sred")}>SR&amp;ED</a>
         </nav>
+        </div>
       </header>
 
       <main id="top">
@@ -613,3 +617,4 @@ export default function SyntheticColleagues() {
     </div>
   );
 }
+

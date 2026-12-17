@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 const API = `${process.env.REACT_APP_BACKEND_URL || process.env.REACT_APP_API_URL || "https://nex-3-api.vercel.app"}/api`;
 
@@ -441,7 +442,8 @@ export default function Audit() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <button
               data-testid="audit-book-call"
               onClick={bookCall}
@@ -823,3 +825,4 @@ export default function Audit() {
     </main>
   );
 }
+

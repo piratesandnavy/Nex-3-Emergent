@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 const scrollTo = (id) => {
   const el = document.querySelector(id);
@@ -103,7 +104,8 @@ export default function Nav() {
           </button>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <button
             data-testid="nav-book-call"
             onClick={goContact}
@@ -172,3 +174,4 @@ export default function Nav() {
     </motion.header>
   );
 }
+

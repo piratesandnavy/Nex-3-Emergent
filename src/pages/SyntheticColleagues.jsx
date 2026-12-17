@@ -551,6 +551,7 @@ export default function SyntheticColleagues() {
         <section className="sc-section sc-section--tinted">
           <p className="eyebrow">Beyond business owners</p>
           <h2>Where professionals fit in</h2>
+          <div className="sc-team-layout sc-team-layout--text-first">
           <div className="reading-copy">
             <p>
               Maybe you are not running a business. Maybe you are an accountant, a teacher, a nurse, a real estate agent,
@@ -563,6 +564,16 @@ export default function SyntheticColleagues() {
               with you. For the SR&amp;ED side, our partners handle the CRA interface and advocacy so you can focus on running
               the business.
             </p>
+          </div>
+          <figure className="sc-editorial-art">
+            <img
+              src="/images/blog/professional-at-home.webp"
+              alt="A professional working through an AI-assisted task on her laptop at the kitchen counter"
+              width="1672"
+              height="941"
+              loading="lazy"
+            />
+          </figure>
           </div>
         </section>
 

@@ -55,6 +55,7 @@
 .blog-page .sc-first-task__result { min-height: 1.6em; margin: 18px 0 0; color: var(--muted); }
 .blog-page .sc-first-task__result strong { color: var(--acid); }
 .blog-page .sc-team-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 56px; align-items: center; }
+.blog-page .sc-team-layout--text-first { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); }
 .blog-page .sc-review-questions { margin-top: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
 .blog-page .sc-review-questions summary { color: var(--acid); font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .blog-page .sc-review-questions ul { margin: 18px 0 0; padding-left: 1.25em; }

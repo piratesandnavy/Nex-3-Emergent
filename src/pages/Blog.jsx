@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Nex3Logo from "@/components/site/Nex3Logo";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import ModelChooser from "@/components/blog/ModelChooser";
 import SmartFast from "@/components/blog/SmartFast";
 import Nex3Cta from "@/components/blog/Nex3Cta";
@@ -101,12 +102,15 @@ export default function Blog() {
 
       <header className="site-header">
         <Brand />
+        <div className="nex3-article-actions">
+          <ThemeToggle />
         <nav aria-label="Article navigation">
           <a href="#smart" onClick={jump("smart")}>Smart</a>
           <a href="#fast" onClick={jump("fast")}>Fast</a>
           <a href="#affordable" onClick={jump("affordable")}>Affordable</a>
           <a href="#sources" onClick={jump("sources")}>Sources</a>
         </nav>
+        </div>
       </header>
 
       <main id="top">
@@ -233,3 +237,4 @@ export default function Blog() {
     </div>
   );
 }
+

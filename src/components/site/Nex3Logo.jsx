@@ -35,7 +35,7 @@ const SEGMENTS = [
 export default function Nex3Logo({
   animate = true,
   className = "",
-  color = "#F4F3EE",
+  color = "var(--paper)",
   delay = 0.2,
   testId = "nex3-logo",
 }) {
@@ -92,3 +92,4 @@ export default function Nex3Logo({
     </svg>
   );
 }
+
